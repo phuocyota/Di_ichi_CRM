@@ -14,6 +14,7 @@ const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'))
 const ParentPage = lazy(() => import('../pages/Parents/ParentPage.jsx'))
 // const PlaceholderPage = lazy(() => import('../pages/PlaceholderPage.jsx'))
 const ReportPage = lazy(() => import('../pages/Reports/ReportPage.jsx'))
+const RoomsPage = lazy(() => import('../pages/Rooms/RoomsPage.jsx'))
 const SchedulePage = lazy(() => import('../pages/Schedule/SchedulePage.jsx'))
 const WorkSchedulePage = lazy(() => import('../pages/WorkSchedule/WorkSchedulePage.jsx'))
 const StaffPage = lazy(() => import('../pages/Staff/StaffPage.jsx'))
@@ -52,6 +53,7 @@ function AppRouter() {
               <Route path="/schedule" element={<SchedulePage />} />
               <Route path="/staff" element={<StaffPage />} />
               <Route path="/employees" element={<SystemSettingsPage key="employees" employeesOnly />} />
+              <Route path="/rooms" element={<RoomsPage />} />
               <Route path="/finance" element={<FinancePage />} />
               <Route path="/marketing-sales" element={<MarketingSalesPage />} />
               <Route path="/reports" element={<ReportPage />} />

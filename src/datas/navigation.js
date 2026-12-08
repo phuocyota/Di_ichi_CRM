@@ -3,6 +3,7 @@ import {
   BookOpen,
   CalendarDays,
   CalendarClock,
+  DoorOpen,
   GraduationCap,
   HeartHandshake,
   LayoutDashboard,
@@ -68,6 +69,13 @@ export const navigationItems = [
     icon: UsersRound,
     color: 'bg-indigo-50 text-indigo-700 ring-indigo-100',
     activeColor: 'bg-indigo-600 text-white shadow-indigo-200',
+  },
+  {
+    label: 'Phòng học',
+    path: '/rooms',
+    icon: DoorOpen,
+    color: 'bg-teal-50 text-teal-700 ring-teal-100',
+    activeColor: 'bg-teal-600 text-white shadow-teal-200',
   },
   {
     label: 'Tài chính',
