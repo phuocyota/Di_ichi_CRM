@@ -3,7 +3,7 @@ import { createServer } from 'vite'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 
-const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
+const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
 try {
   globalThis.localStorage = { getItem: () => null }
   const { default: client } = await server.ssrLoadModule('/src/services/apiClient.js')
@@ -112,5 +112,27 @@ try {
   assert.match(teacherModal, /để trống để tự sinh/)
   assert.match(renderToString(createElement(Page)), /Đang tải cài đặt hệ thống/)
   assert.match(renderToString(createElement(Employees, { rows: [], roles: [], directories: data, keyword: '' })), /Chưa có nhân viên phù hợp/)
-  console.log('PASS: System Settings API contracts, persisted-data mapping, error propagation, employee/permission rendering and loading/empty states.')
+  assert.deepEqual(api.settingTabs.at(-1), { key: 'rooms', label: 'Phòng học' })
+  assert.match(renderToString(createElement(Page)), />Phòng học<\/button>/)
+  assert.doesNotMatch(renderToString(createElement(Page, { employeesOnly: true })), />Phòng học<\/button>/)
+  const { default: Header } = await server.ssrLoadModule('/src/components/SystemSettings/SystemSettingsHeader.jsx')
+  const { default: Rooms } = await server.ssrLoadModule('/src/components/SystemSettings/RoomsPanel.jsx')
+  const { default: RoomModal } = await server.ssrLoadModule('/src/components/SystemSettings/RoomModal.jsx')
+  assert.match(renderToString(createElement(Header, { activeTab: 'rooms', tabs: api.settingTabs, keyword: '' })), /placeholder="Tìm mã, tên phòng, mô tả"/)
+  globalThis.localStorage = { getItem: key => key === 'ec_admin_user' ? JSON.stringify({ role: 'TEACHER' }) : null }
+  const readOnlyRooms = renderToString(createElement(Rooms, { keyword: '' }))
+  assert.match(readOnlyRooms, /Đang tải danh sách phòng học/)
+  assert.match(readOnlyRooms, /Tất cả chi nhánh/)
+  assert.doesNotMatch(readOnlyRooms, /Thêm phòng học/)
+  for (const role of ['ADMIN', 'SUPER_ADMIN']) {
+    globalThis.localStorage = { getItem: key => key === 'ec_admin_user' ? JSON.stringify({ role }) : null }
+    assert.match(renderToString(createElement(Rooms, { keyword: '' })), /Thêm phòng học/)
+  }
+  const roomModal = renderToString(createElement(RoomModal, { branches: data.branches, userBranchId: 'branch-1' }))
+  assert.match(roomModal, /value="branch-1" selected=""/)
+  assert.match(roomModal, /value="active" selected="">Đang hoạt động/)
+  assert.match(roomModal, /maxLength="2000"/i)
+  assert.match(roomModal, /dùng cho mô hình 3D văn phòng/)
+  assert.match(roomModal, /0\/2000 ký tự/)
+  console.log('PASS: System Settings API contracts, persisted-data mapping, error propagation, employee/permission rendering, loading/empty states and rooms tab.')
 } finally { await server.close() }

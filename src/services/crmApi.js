@@ -77,7 +77,8 @@ export async function listAllResource(resource) {
       throw new Error('Danh sách trả về không đúng định dạng')
     }
     for (const item of result.data) {
-      if (!item.id || seen.has(item.id)) throw new Error('Danh sách thay đổi trong khi tải. Vui lòng thử lại.')
+      if (!item?.id) throw new Error('Danh sách trả về không đúng định dạng')
+      if (seen.has(item.id)) throw new Error('Danh sách thay đổi trong khi tải. Vui lòng thử lại.')
       seen.add(item.id)
       items.push(item)
     }

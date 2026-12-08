@@ -1,6 +1,10 @@
 import apiClient from './apiClient.js'
 
-export const settingTabs = [{ key: 'employees', label: 'Nhân viên' }, { key: 'permissions', label: 'Phân quyền' }]
+export const settingTabs = [
+  { key: 'employees', label: 'Nhân viên' },
+  { key: 'permissions', label: 'Phân quyền' },
+  { key: 'rooms', label: 'Phòng học' },
+]
 export const actionLabels = { read: 'Xem', create: 'Thêm', update: 'Sửa', delete: 'Xóa', checkIn: 'Tự chấm công' }
 export const staffTypes = [{ value: 'ADMIN', label: 'Quản trị viên' }, { value: 'TEACHER', label: 'Giáo viên' }, { value: 'KINH_DOANH', label: 'Kinh doanh / nhân viên nghiệp vụ' }]
 export function isBusinessEmployee(person) {

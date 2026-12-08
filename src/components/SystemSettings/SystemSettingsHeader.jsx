@@ -2,6 +2,12 @@ import React from 'react'
 import PageHeader from '../common/PageHeader.jsx'
 import { SearchInput } from '../common/ui.jsx'
 
+const searchPlaceholders = {
+  employees: 'Tìm tên, mã, email nhân viên',
+  permissions: 'Tìm vai trò, mã quyền',
+  rooms: 'Tìm mã, tên phòng, mô tả',
+}
+
 export default function SystemSettingsHeader({
   employeesOnly = false,
   activeTab,
@@ -21,11 +27,7 @@ export default function SystemSettingsHeader({
         <SearchInput
           value={keyword}
           onChange={onKeywordChange}
-          placeholder={
-            activeTab === 'employees'
-              ? 'Tìm tên, mã, email nhân viên'
-              : 'Tìm vai trò, mã quyền'
-          }
+          placeholder={searchPlaceholders[activeTab]}
         />
       }
     />

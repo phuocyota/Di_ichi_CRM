@@ -32,6 +32,10 @@ const statuses = {
     locked: ['Tạm khóa', 'danger'],
     missing: ['Chưa tạo', 'neutral']
   },
+  room: {
+    active: ['Đang hoạt động', 'success'],
+    inactive: ['Ngừng hoạt động', 'neutral']
+  },
   schedule: {
     active: ['Đang học', 'info'],
     upcoming: ['Sắp diễn ra', 'warning'],
