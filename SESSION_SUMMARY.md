@@ -57,3 +57,36 @@
 - MIN-1 scope NULL: RLS ẩn homework/submission, HTTP 404 và dữ liệu không bị sửa; không bypass/gán ownership. Preflight SQL chỉ đọc chưa chạy DB thật.
 - Manual Teacher → Backend → Student chưa xác minh: localhost:3004 không có backend, không khởi động AppModule/seed trên DB chưa xác nhận.
 - Review/scorecard gốc được giữ byte-identical. Không deploy/migration/commit hoặc sửa DB production; bảo toàn unrelated files. Chờ Claude independent review vòng 2.
+
+## 2026-11-12 — Homework từ giáo án / triển khai và kiểm thử
+- User phê duyệt “Đồng ý triển khai, chỉ kiểm thử DB cô lập”. Không chạy migration/data production, không deploy, không commit. Scope mới độc lập, không mở GĐ 2–5 cũ hoặc nghiệm thu GĐ 1.
+- Báo cáo cross-repo: ../di-ichi-workspace/.ai/reviews/assignment-flow/HOMEWORK_LESSON_IMPLEMENTATION_REPORT.md; tasks HL-01…06, HL-AC01…09 và logs/diffs trong homework-lesson-evidence/.
+- Không đổi application code trong scope mới; CRM homework thủ công tiếp tục dùng contract cũ. New lesson homework được bảo vệ ở backend policy; auto-results hiện xem trong Teacher report, chưa thêm tab CRM.
+- Regression43tests PASS, lint/build PASS (/tmp/homework-lesson-crm-dist), verify-design-system modal harness và TZ=Asia/Ho_Chi_Minh verify-schedule-patterns PASS. Không live API write.
+- Chờ Claude independent review. Chưa browser E2E nối chung Teacher→Backend→Student với DB cô lập; không đánh dấu manual PASS/acceptance. Giữ nguyên bằng chứng review GĐ 1.
+
+### Bổ sung xác minh cuối / 2026-11-12
+- Player Student dùng optional initialValues để khôi phục quiz/matching/ordering/group-sort từ server khi mở lại, không tự gửi answer event. Integration player thật6 tests và full Student90tests/build PASS. Teacher168/backend207/CRM43 giữ kết quả đã ghi. Report/evidence cross-repo đã cập nhật; vẫn chờ review và browser E2E cô lập.
+
+## 2026-11-22 — employee-account-self-checkin / Claude / thiết kế chờ duyệt
+- Phase 1–3 xong. Tài liệu: `/Users/se140866/code/work/di-ichi-workspace/.ai/features/employee-account-self-checkin/` (REQUIREMENTS, ANALYSIS, DESIGN, PLAN, HANDOFF, STATE).
+- Quyết định người dùng: bắt buộc email khi tạo nhân viên; không tự gán vai trò; làm self check-in (`workShift.checkIn`, `/work-shifts/me/*`).
+- Developer: codex (root AGENTS.md). Chưa sửa source ứng dụng; chờ duyệt PLAN.md.
+
+## 2026-11-22 — employee-account-self-checkin / Claude / đã triển khai
+- Người dùng yêu cầu Claude triển khai trực tiếp (thay codex). Báo cáo: `/Users/se140866/code/work/di-ichi-workspace/.ai/features/employee-account-self-checkin/IMPLEMENTATION_REPORT.md`.
+- Backend: email bắt buộc; permission `workShift.checkIn` (seed bootstrap, không migration); `/work-shifts/me/today|check-in|check-out`; bản ghi attendance `source='self'`. CRM: email required, nhãn nguồn self, nhãn action checkIn.
+- Kiểm tra: focused tests pass, build/lint pass; full Jest chỉ còn fail baseline (shift-report subtest) + 1 timeout flaky. Chưa commit; chưa kiểm browser end-to-end.
+
+## 2026-11-22 — hrm-work-schedule / Claude / thiết kế chờ phê duyệt
+- Tài liệu: ../di-ichi-workspace/.ai/features/hrm-work-schedule/ (REQUIREMENTS, ANALYSIS, DESIGN, PLAN, HANDOFF).
+- Chưa sửa code. Developer sau phê duyệt: codex (root AGENTS.md).
+
+## 2026-11-22 — hrm-work-schedule / Claude / đã triển khai (self-review)
+- Báo cáo: ../di-ichi-workspace/.ai/features/hrm-work-schedule/IMPLEMENTATION_REPORT.md
+- CRM /work-schedule chỉ xem (WorkTimeGrid readOnly). build, oxlint, 44 test PASS.
+- Next: kiểm tra trình duyệt; review độc lập.
+
+## 2026-11-25 — employee-checkin-photo (Claude)
+- `AttendanceDialog`: hiển thị ảnh check-in nhân viên tự chụp (`checkInPhotoId` → `GET /work-shifts/branches/:branchId/attendance-photos/:fileId`, blob). `workSchedulePayload` giữ `checkInPhotoId` khi lưu roster.
+- `node --test src/services/*.test.js` 44/44, lint sạch, build PASS. Chưa xem trên trình duyệt. Chưa commit.
