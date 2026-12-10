@@ -64,7 +64,7 @@ export default function NotificationPopover() {
     }
   }, [isAdmin]);
   const realtimeStatus = useRealtimeStatus()
-  useResourceUpdates(change => load({ force: !change?.resync || change.resources?.some(resource => resource !== '*') }), ['notification','workspace','class','class-staff','schedule','portal','staff','branch','system-settings'], !busy)
+  useResourceUpdates(change => load({ force: !change?.resync || change.resources?.some(resource => resource !== '*') }), ['notification','workspace','potential-candidates','class','class-staff','schedule','portal','staff','branch','system-settings'], !busy)
   useEffect(() => {
     load();
     const focus = () => load();
