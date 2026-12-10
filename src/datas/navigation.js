@@ -3,6 +3,7 @@ import {
   BookOpen,
   CalendarDays,
   CalendarClock,
+  CircleHelp,
   DoorOpen,
   GraduationCap,
   HeartHandshake,
@@ -102,4 +103,11 @@ export const navigationItems = [
     activeColor: 'bg-orange-500 text-white shadow-orange-200',
   },
   { label: 'Thư viện bài giảng', path: '/lesson-library', icon: BookOpen, color: 'bg-blue-50 text-blue-700 ring-blue-100', activeColor: 'bg-blue-600 text-white shadow-blue-200' },
+  {
+    label: 'Hướng dẫn',
+    path: '/huong-dan',
+    icon: CircleHelp,
+    color: 'bg-blue-50 text-blue-700 ring-blue-100',
+    activeColor: 'bg-blue-600 text-white shadow-blue-200',
+  },
 ].filter((item) => item.enabled !== false)

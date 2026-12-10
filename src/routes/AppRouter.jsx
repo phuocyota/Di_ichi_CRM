@@ -8,6 +8,7 @@ import ProtectedRoute from './ProtectedRoute.jsx'
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage.jsx'))
 const CoursePage = lazy(() => import('../pages/Courses/CoursePage.jsx'))
 const FinancePage = lazy(() => import('../pages/Finance/FinancePage.jsx'))
+const GuidePage = lazy(() => import('../pages/Guide/GuidePage.jsx'))
 const LoginPage = lazy(() => import('../pages/auth/LoginPage.jsx'))
 const MarketingSalesPage = lazy(() => import('../pages/MarketingSales/MarketingSalesPage.jsx'))
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'))
@@ -58,6 +59,7 @@ function AppRouter() {
               <Route path="/marketing-sales" element={<MarketingSalesPage />} />
               <Route path="/reports" element={<ReportPage />} />
               <Route path="/system-settings" element={<SystemSettingsPage />} />
+              <Route path="/huong-dan" element={<GuidePage />} />
               {/* <Route path="/settings" element={<PlaceholderPage title="Cài đặt" />} /> */}
             </Route>
           </Route>
