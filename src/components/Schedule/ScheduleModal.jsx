@@ -82,8 +82,9 @@ function ScheduleModal({
 
     setValue('course', selectedClass.course || '')
     setValue('teacher', selectedClass.teacherId || '')
-    setValue('room', selectedClass.roomId || '')
-    setValue('branch', selectedClass.branchId || '')
+    const editingSameClass = modal === 'edit' && selectedClass.id === event?.classId
+    setValue('room', (editingSameClass ? event.roomId : selectedClass.roomId) || '')
+    setValue('branch', (editingSameClass && event.branchId) || selectedClass.branchId || '')
     if (selectedClass.endDate) setValue('untilDate', selectedClass.endDate)
     if(modal==='create' && selectedClass.plannedSchedule?.repeatUntilEnd) {
       const plan=selectedClass.plannedSchedule
@@ -95,7 +96,7 @@ function ScheduleModal({
       setValue('repeatFullCourse',false)
       setValue('schedulePattern','')
     }
-  }, [classes, modal, selectedClassName, setValue])
+  }, [classes, event, modal, selectedClassName, setValue])
 
   if (!isOpen) return null
 
@@ -129,6 +130,16 @@ function ScheduleModal({
     </>
   )
 
+  const renderOptionalRoom = () => (
+    <label className="block">
+      <span className={labelClass}>Phòng học</span>
+      <select className={inputClass} {...register('room')}>
+        <option value="">Không chọn phòng</option>
+        {classrooms.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.branch}</option>)}
+      </select>
+    </label>
+  )
+
   const renderMainForm = () => (
     <div className="grid gap-4 md:grid-cols-2">
       <label className="block">
@@ -153,19 +164,16 @@ function ScheduleModal({
           {teachers.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>
-      <label className="block">
-        <span className={labelClass}>Phòng học</span>
-        <select className={inputClass} {...register('room', required('Vui lòng chọn phòng học'))}>
-          <option value="">Chọn phòng học</option>
-          {classrooms.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.branch}</option>)}
-        </select>
-      </label>
+      {renderOptionalRoom()}
       <label className="block">
         <span className={labelClass}>Cơ sở</span>
-        <select className={inputClass} {...register('branch')}>
+        <select className={inputClass} {...register('branch', {
+          validate: (value) => branches.some((item) => item.id === value) || 'Vui lòng chọn cơ sở',
+        })}>
           <option value="">Chọn cơ sở</option>
           {branches.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
+        {renderError('branch')}
       </label>
       <label className="block">
         <span className={labelClass}>Trạng thái</span>
@@ -225,8 +233,10 @@ function ScheduleModal({
         <label className="block">
           <span className={labelClass}>Phòng học mới</span>
           <select className={inputClass} {...register('room', required('Vui lòng chọn phòng học'))}>
+            <option value="">Chọn phòng học</option>
             {classrooms.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.branch} · {item.capacity} chỗ</option>)}
           </select>
+          {renderError('room')}
         </label>
       )
     }
@@ -300,10 +310,13 @@ function ScheduleModal({
 
     if (config.intent === 'confirm') {
       return (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
-          <p className="flex items-center gap-2 text-base font-semibold"><CalendarClock size={18} /> {event?.className || 'Lịch học'}</p>
-          <p className="mt-2">Xác nhận lưu thay đổi lịch học vào hệ thống.</p>
-        </div>
+        <>
+          <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
+            <p className="flex items-center gap-2 text-base font-semibold"><CalendarClock size={18} /> {event?.className || 'Lịch học'}</p>
+            <p className="mt-2">Xác nhận lưu thay đổi lịch học vào hệ thống.</p>
+          </div>
+          {modal === 'duplicate' && renderOptionalRoom()}
+        </>
       )
     }
 

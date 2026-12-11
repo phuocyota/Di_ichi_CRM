@@ -68,7 +68,10 @@ export default function SchedulePage() {
           scheduled?.roomId ||
           d.classRoom.find((r) => r.classId === c.id)?.roomId
         const branchId =
-          scheduled?.branchId || d.room.find((r) => r.id === roomId)?.branchId
+          scheduled?.branchId ||
+          d.room.find((r) => r.id === roomId)?.branchId ||
+          c.branchId ||
+          c.scopeBranchId
         return {
           ...c,
           teacherId,
@@ -202,7 +205,7 @@ export default function SchedulePage() {
       const payload = {
         classId: id('class', values.className, event?.classId),
         teacherId: id('staff', values.teacher, event?.teacherId),
-        roomId: id('room', values.room, event?.roomId) || null,
+        roomId: id('room', values.room) || null,
         branchId: id('branch', values.branch, event?.branchId),
         startAt: start,
         endAt: end,

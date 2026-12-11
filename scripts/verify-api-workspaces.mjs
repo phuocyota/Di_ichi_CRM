@@ -81,6 +81,13 @@ try {
         status: 'active',
         startDate: '2026-10-01',
         endDate: '2026-12-31'
+      },
+      {
+        id: 'class-2',
+        courseId: 'course-1',
+        code: 'CL2',
+        name: 'Class Without Room',
+        scopeBranchId: 'branch-1'
       }
     ],
     staff: [
@@ -123,7 +130,8 @@ try {
       }
     ],
     classStaff: [
-      { id: 'link-1', staffId: 'staff-1', classId: 'class-1', role: 'teacher' }
+      { id: 'link-1', staffId: 'staff-1', classId: 'class-1', role: 'teacher' },
+      { id: 'link-2', staffId: 'staff-1', classId: 'class-2', role: 'teacher' }
     ],
     enrollment: [
       {
@@ -206,9 +214,12 @@ try {
     ) {
       result = payload.schedules.map((s, index) => ({
         ...s,
-        id: `schedule-${index + 1}`
+        id: `schedule-${data.schedule.length + index + 1}`
       }))
       data.schedule.push(...result)
+    } else if (config.method === 'patch' && config.url === '/schedule/schedule-1') {
+      Object.assign(data.schedule[0], payload)
+      result = data.schedule[0]
     }
     return {
       data: { success: true, data: structuredClone(result) },
@@ -323,20 +334,23 @@ try {
   await mount('/src/pages/Staff/StaffPage.jsx')
   await click('Danh sách giáo viên')
   assert.match(host.textContent, /Actual Teacher/)
-  await mount('/src/pages/Schedule/SchedulePage.jsx')
-  await click('Tạo lịch học mới')
-  for (const [name, value] of Object.entries({
-    className: 'class-1',
+  async function fillSchedule(fields) {
+    for (const [name, value] of Object.entries(fields))
+      await act(async () =>
+        fireEvent.change(host.querySelector(`[name="${name}"]`), {
+          target: { value }
+        })
+      )
+  }
+  const scheduleFields = {
     status: 'upcoming',
     date: '2026-11-01',
     startTime: '08:00',
     endTime: '09:00'
-  }))
-    await act(async () =>
-      fireEvent.change(host.querySelector(`[name="${name}"]`), {
-        target: { value }
-      })
-    )
+  }
+  await mount('/src/pages/Schedule/SchedulePage.jsx')
+  await click('Tạo lịch học mới')
+  await fillSchedule({ className: 'class-1', ...scheduleFields })
   assert.equal(host.querySelector('[name="teacher"]').value, 'staff-1')
   assert.equal(host.querySelector('[name="room"]').value, 'room-1')
   await submit()
@@ -344,6 +358,47 @@ try {
   assert.ok(scheduleCall, 'Schedule creation must call the API')
   assert.equal(scheduleCall.payload.schedules[0].classId, 'class-1')
   assert.equal(scheduleCall.payload.schedules[0].teacherId, 'staff-1')
+  assert.equal(scheduleCall.payload.schedules[0].roomId, 'room-1')
+
+  await click('Tạo lịch học mới')
+  await fillSchedule({ className: 'class-2', ...scheduleFields })
+  assert.equal(host.querySelector('[name="branch"]').value, 'branch-1')
+  assert.equal(host.querySelector('[name="room"]').value, '')
+  await fillSchedule({ branch: '' })
+  await submit()
+  assert.match(host.textContent, /Vui lòng chọn cơ sở/)
+  assert.equal(calls.filter((c) => c.url === '/workspace/schedules').length, 1)
+  await fillSchedule({ branch: 'branch-1' })
+  await submit()
+  const roomless = calls.findLast((c) => c.url === '/workspace/schedules').payload.schedules[0]
+  assert.equal(roomless.classId, 'class-2')
+  assert.equal(roomless.branchId, 'branch-1')
+  assert.equal(roomless.roomId, null)
+
+  await click('Bảng lịch học')
+  await click('Actual Class')
+  await click('Sao chép')
+  assert.equal(host.querySelector('[name="room"]').value, 'room-1')
+  await fillSchedule({ room: '' })
+  await submit()
+  assert.equal(calls.findLast((c) => c.url === '/workspace/schedules').payload.schedules[0].roomId, null)
+
+  await click('Chỉnh sửa')
+  assert.equal(host.querySelector('[name="room"]').value, 'room-1')
+  await fillSchedule({ room: '' })
+  await submit()
+  assert.equal(calls.findLast((c) => c.url === '/schedule/schedule-1').payload.roomId, null)
+  const roomDetail = [...host.querySelectorAll('p')].find((p) => p.textContent === 'Phòng học')
+  assert.equal(roomDetail?.nextElementSibling.textContent, '—')
+  await click('Chỉnh sửa')
+  assert.equal(host.querySelector('[name="room"]').value, '')
+  await click('Hủy')
+  await click('Đổi phòng')
+  await submit()
+  assert.match(host.textContent, /Vui lòng chọn phòng học/)
+  assert.equal(calls.filter((c) => c.url === '/schedule/schedule-1').length, 1)
+  await click('Hủy')
+
   // A malformed or failed API must reject, rather than returning fixtures or zeros.
   client.defaults.adapter = async (config) => ({
     data: { data: { data: {}, records: [], statistics: {}, charts: {} } },
@@ -363,7 +418,7 @@ try {
   assert.match(host.textContent, /API unavailable/)
   assert.ok(!host.textContent.includes('Actual Student'))
   console.log(
-    'PASS: real API reads, payment save/reload, campaign/source persistence, lead metadata preservation, parent care persistence, reports/staff rendering and API failure states.'
+    'PASS: workspace reads and writes, room-optional schedule creation, duplication and editing, required room changes, and API failure states.'
   )
 } finally {
   if (root) await act(async () => root.unmount())
