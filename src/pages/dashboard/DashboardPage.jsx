@@ -11,6 +11,7 @@ import CrmDashboardHeader from '../../components/dashboard/CrmDashboardHeader.js
 import DashboardStats from '../../components/dashboard/DashboardStats.jsx'
 import LeadTrendChart from '../../components/dashboard/LeadTrendChart.jsx'
 import LeadStatusChart from '../../components/dashboard/LeadStatusChart.jsx'
+import { USER_KEY } from '../../services/apiClient.js'
 import { getCrmDashboard } from '../../services/crmApi.js'
 
 const formatDate = (value) =>
@@ -83,8 +84,16 @@ function LeadList({ leads, page, onPageChange }) {
 function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview')
   const [dashboard, setDashboard] = useState(null)
-  const [sales, setSales] = useState([])
-  const [saleUserId, setSaleUserId] = useState('')
+  const [currentUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(USER_KEY))
+    } catch {
+      return null
+    }
+  })
+  const isSuperAdmin = currentUser?.role === 'SUPER_ADMIN'
+  const [filterOptions, setFilterOptions] = useState([])
+  const [filterId, setFilterId] = useState('')
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -96,7 +105,9 @@ function DashboardPage() {
     setLoading(true)
     setError('')
     setDashboard(null)
-    getCrmDashboard({ page, size: 20, ...(saleUserId ? { saleUserId } : {}) })
+    const params = { page, size: 20 }
+    if (filterId) params[isSuperAdmin ? 'branchId' : 'saleUserId'] = filterId
+    getCrmDashboard(params)
       .then((result) => {
         if (
           !result?.summary ||
@@ -108,7 +119,17 @@ function DashboardPage() {
         }
         if (!cancelled) {
           setDashboard(result)
-          if (!saleUserId) setSales(result.sales || [])
+          if (isSuperAdmin) {
+            setFilterOptions((result.branches || []).map((branch) => ({
+              id: branch.branchId,
+              label: `${branch.name} (${branch.total})`,
+            })))
+          } else if (!filterId) {
+            setFilterOptions((result.sales || []).map((sale) => ({
+              id: sale.userId,
+              label: sale.name,
+            })))
+          }
         }
       })
       .catch((cause) => {
@@ -120,7 +141,7 @@ function DashboardPage() {
     return () => {
       cancelled = true
     }
-  }, [requestVersion, page, saleUserId])
+  }, [requestVersion, page, filterId, isSuperAdmin])
 
   const stats = dashboard
     ? [
@@ -143,21 +164,23 @@ function DashboardPage() {
   return (
     <div className="space-y-6">
       <CrmDashboardHeader activeTab={activeTab} onTabChange={setActiveTab} />
-      {sales.length > 1 ? (
+      {filterOptions.length >= (isSuperAdmin ? 1 : 2) ? (
         <label className="flex items-center gap-3 text-sm font-semibold">
-          Sale phụ trách
+          {isSuperAdmin ? 'Chi nhánh' : 'Sale phụ trách'}
           <select
-            value={saleUserId}
+            value={filterId}
             onChange={(event) => {
-              setSaleUserId(event.target.value)
+              setFilterId(event.target.value)
               setPage(1)
             }}
             className="rounded-md border border-slate-200 bg-white p-2"
           >
-            <option value="">Tất cả Sale</option>
-            {sales.map((sale) => (
-              <option key={sale.userId} value={sale.userId}>
-                {sale.name}
+            <option value="">
+              {isSuperAdmin ? 'Tất cả chi nhánh' : 'Tất cả Sale'}
+            </option>
+            {filterOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
               </option>
             ))}
           </select>

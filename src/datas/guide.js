@@ -8,6 +8,7 @@ export const guideSections = [
       'Mở tab “Tổng quan” để xem tổng số ứng viên và số ứng viên mới hôm nay hoặc trong tuần.',
       'Xem biểu đồ xu hướng và phân bố trạng thái ứng viên khi có dữ liệu.',
       'Dùng bộ lọc “Sale phụ trách” nếu có nhiều nhân viên Sale để chọn.',
+      'Tài khoản Quản trị toàn hệ thống lọc theo “Chi nhánh”.',
       'Mở tab “Danh sách ứng viên” để xem nguồn, trạng thái, Sale phụ trách và ngày tạo của từng ứng viên.',
     ],
   },
