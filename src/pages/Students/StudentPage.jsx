@@ -2,7 +2,7 @@ import { useResourceUpdates } from '../../services/realtime.js'
 import { statusColor } from '../../components/common/presentation.js'
 import { LoadingSkeleton } from '../../components/common/ui.jsx'
 import { useSearchParams } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import StudentDashboard from '../../components/Students/StudentDashboard.jsx'
 import StudentHeader from '../../components/Students/StudentHeader.jsx'
@@ -11,6 +11,7 @@ import StudentAccountModal from '../../components/Students/StudentAccountModal.j
 import StudentOperationModal from '../../components/Students/StudentOperationModal.jsx'
 import StudentImportResult from '../../components/Students/StudentImportResult.jsx'
 import StudentProfile from '../../components/Students/StudentProfile.jsx'
+import StudentProfilePicker from '../../components/Students/StudentProfilePicker.jsx'
 import StudentTable from '../../components/Students/StudentTable.jsx'
 import {
   modalConfigs,
@@ -41,6 +42,7 @@ import {coursePayload, classPayload} from '../../services/courseApi.js'
 
 
 const emptyCharts = { monthly: [], status: [], courses: [], branches: [] }
+const isDemoBranch = (branch) => branch.code?.startsWith('DEMO-')
 let summaryRequest
 
 function requestStudentSummary() {
@@ -144,7 +146,7 @@ function StudentPage() {
     }
   }
 
-  const refreshStudents = () => {
+  const refreshStudents = useCallback(() => {
     if (studentDataRequest.current) return studentDataRequest.current
     setStudentsLoading(true)
     setStudentsError('')
@@ -163,6 +165,17 @@ function StudentPage() {
     )
       .then((entries) => {
         const result = Object.fromEntries(entries)
+        if (currentUser?.role === 'SUPER_ADMIN') {
+          const demoBranchIds = new Set(
+            result.branch.filter(isDemoBranch).map((branch) => branch.id)
+          )
+          result.branch = result.branch.filter(
+            (branch) => !demoBranchIds.has(branch.id)
+          )
+          result.student = result.student.filter(
+            (student) => !demoBranchIds.has(student.branchId)
+          )
+        }
         const mapped = result.student
           .filter((item) => !item.deletedAt)
           .map((item) => mapStudent(item, result))
@@ -213,7 +226,7 @@ function StudentPage() {
         studentDataRequest.current = null
       })
     return studentDataRequest.current
-  }
+  }, [currentUser?.role])
 
   const refreshSummary = async () => {
     setSummaryLoading(true)
@@ -294,7 +307,7 @@ function StudentPage() {
         toast.error(`Không tải được học viên từ API: ${error.message}`)
       )
     }
-  }, [activeTab, studentDataLoaded])
+  }, [activeTab, studentDataLoaded, refreshStudents])
 
   useResourceUpdates(async () => {
     await refreshSummary();
@@ -509,14 +522,21 @@ function StudentPage() {
         />
       ) : null}
       {activeTab === 'profile' && !studentsLoading && !studentsError ? (
-        <StudentProfile
-          key={`${selectedStudent?.id || 'empty'}-${profileVersion}`}
-          student={selectedStudent}
-          tabs={profileTabs}
-          realtimeEnabled={!modal}
-          canManage={canAssignSale}
-          onOpenModal={handleOpenModal}
-        />
+        <>
+          <StudentProfilePicker
+            students={studentItems}
+            selectedStudent={selectedStudent}
+            onSelect={setSelectedStudent}
+          />
+          <StudentProfile
+            key={`${selectedStudent?.id || 'empty'}-${profileVersion}`}
+            student={selectedStudent}
+            tabs={profileTabs}
+            realtimeEnabled={!modal}
+            canManage={canAssignSale}
+            onOpenModal={handleOpenModal}
+          />
+        </>
       ) : null}
       {modal === 'create-account' && selectedStudent ? (
         <StudentAccountModal
