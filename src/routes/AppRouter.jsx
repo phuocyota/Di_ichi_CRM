@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useMatch } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import AuthLayout from '../layouts/AuthLayout.jsx'
 import MainLayout from '../layouts/MainLayout.jsx'
@@ -12,6 +12,7 @@ const GuidePage = lazy(() => import('../pages/Guide/GuidePage.jsx'))
 const LoginPage = lazy(() => import('../pages/auth/LoginPage.jsx'))
 const MarketingSalesPage = lazy(() => import('../pages/MarketingSales/MarketingSalesPage.jsx'))
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.jsx'))
+const PublicRegistrationPage = lazy(() => import('../pages/PublicRegistration/PublicRegistrationPage.jsx'))
 const ParentPage = lazy(() => import('../pages/Parents/ParentPage.jsx'))
 // const PlaceholderPage = lazy(() => import('../pages/PlaceholderPage.jsx'))
 const ReportPage = lazy(() => import('../pages/Reports/ReportPage.jsx'))
@@ -23,7 +24,15 @@ const StudentPage = lazy(() => import('../pages/Students/StudentPage.jsx'))
 const SystemSettingsPage = lazy(() => import('../pages/SystemSettings/SystemSettingsPage.jsx'))
 const LessonLibrary = lazy(() => import('../library/LessonLibrary.jsx'))
 
+function CrmNotifications() {
+  const isRegistration = useMatch('/dang-ky')
+  return isRegistration ? null : <Toaster richColors position="top-right" />
+}
+
 function RouteFallback() {
+  const isRegistration = useMatch('/dang-ky')
+  if (isRegistration) return null
+
   return (
     <div className="flex min-h-64 items-center justify-center text-sm font-medium text-ink-500">
       Đang tải không gian làm việc...
@@ -34,9 +43,10 @@ function RouteFallback() {
 function AppRouter() {
   return (
     <BrowserRouter>
-      <Toaster richColors position="top-right" />
+      <CrmNotifications />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
+          <Route path="/dang-ky" element={<PublicRegistrationPage />} />
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
           </Route>
