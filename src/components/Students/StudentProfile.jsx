@@ -16,10 +16,24 @@ const money = (value) => value === null || value === undefined || value === '' |
 const score = (value, maximum) => value === null || value === undefined ? '—' : maximum === null || maximum === undefined ? value : `${value}/${maximum}`
 const rows = (page, mapper) => ({ total: page?.total ?? 0, items: (page?.items || []).map(mapper) })
 
-function profileGroups(tab, data) {
+function branchPreference(note) {
+  try {
+    const value = typeof note === 'string' ? JSON.parse(note) : note
+    return {
+      id: typeof value?.preferredBranchId === 'string' ? value.preferredBranchId : '',
+      name: typeof value?.preferredBranchName === 'string' ? value.preferredBranchName.trim() : '',
+    }
+  } catch {
+    return {}
+  }
+}
+
+function profileGroups(tab, data, preference) {
   switch (tab) {
     case 'Thông tin': return [{ title: 'Thông tin học viên', total: 1, items: [{ id: data.student.id, title: data.student.name, fields: [
-      ['Mã học viên', data.student.code], ['Giới tính', { male: 'Nam', female: 'Nữ' }[data.student.gender] || data.student.gender], ['Ngày sinh', date(data.student.birthDate)], ['Số điện thoại', data.student.phone], ['Email', data.student.email], ['Cơ sở', data.student.branch?.name], ['Trạng thái', studentStatus.find((item) => item.value === data.student.status)?.label || data.student.status], ['Sale phụ trách', data.sale?.name || 'Chưa có Sale'],
+      ['Mã học viên', data.student.code], ['Giới tính', { male: 'Nam', female: 'Nữ' }[data.student.gender] || data.student.gender], ['Ngày sinh', date(data.student.birthDate)], ['Số điện thoại', data.student.phone], ['Email', data.student.email], ['Cơ sở', data.student.branch?.name],
+      ...(preference.name ? [['Cơ sở mong muốn', preference.name]] : []),
+      ['Trạng thái', studentStatus.find((item) => item.value === data.student.status)?.label || data.student.status], ['Sale phụ trách', data.sale?.name || 'Chưa có Sale'],
     ] }] }]
     case 'Phụ huynh': return [{ title: 'Phụ huynh', ...rows(data.guardians, (item) => ({ id: item.id, title: item.name, fields: [['Số điện thoại', item.phone], ['Quan hệ', item.relationship], ['Liên hệ chính', item.isPrimary ? 'Có' : 'Không']] })) }]
     case 'Khóa học': return [{ title: 'Ghi danh khóa học / lớp học', ...rows(data.enrollments, (item) => ({ id: item.id, title: item.class?.name, fields: [['Khóa học', item.class?.course?.name], ['Giáo viên', (data.classStaff || []).filter((link) => link.classId === item.classId).map((link) => link.staff?.name).filter(Boolean).join(', ')], ['Trạng thái', label(item.status)], ['Ngày nhập học', date(item.enrolledAt)], ['Hạn học riêng', date(item.expiresAt)], ['Ngày kết thúc thực tế', date(item.endedAt)], ['Lý do', item.reason]] })) }]
@@ -40,7 +54,7 @@ function profileGroups(tab, data) {
   }
 }
 
-function StudentProfile({ student, tabs, canManage, onOpenModal, realtimeEnabled = true }) {
+function StudentProfile({ student, tabs, canManage, canTransferBranch, onOpenModal, realtimeEnabled = true }) {
   const [activeTab, setActiveTab] = useState(tabs[0])
   const [page, setPage] = useState(1)
   const [result, setResult] = useState(null)
@@ -70,7 +84,8 @@ function StudentProfile({ student, tabs, canManage, onOpenModal, realtimeEnabled
 
   if (!student) return <section className="rounded-xl border border-gray-300 bg-white p-6 text-slate-500">Chưa có học viên để xem hồ sơ. Hãy chọn học viên trong danh sách.</section>
   const data = result?.key === requestKey ? result.data : null
-  const groups = data ? profileGroups(activeTab, data) : []
+  const preference = branchPreference(data?.student.note ?? student.note)
+  const groups = data ? profileGroups(activeTab, data, preference) : []
   const pageCount = Math.max(1, ...groups.map((group) => Math.ceil(group.total / 20)))
 
   return (
@@ -83,7 +98,10 @@ function StudentProfile({ student, tabs, canManage, onOpenModal, realtimeEnabled
         {tabs.map((tab) => <button key={tab} type="button" onClick={() => { setActiveTab(tab); setPage(1) }} className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === tab ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{tab}</button>)}
       </div>
       {canManage ? <div className="flex flex-wrap gap-2">
-{student.hasAccount === false ? <button type="button" onClick={() => onOpenModal('create-account', student)} className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">Tạo tài khoản</button> : null}
+        {canTransferBranch && (data?.student.status ?? student.statusValue) === 'trial' ? (
+          <button type="button" onClick={() => onOpenModal('transfer-branch', student, preference.id)} className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700">Chuyển chi nhánh</button>
+        ) : null}
+        {student.hasAccount === false ? <button type="button" onClick={() => onOpenModal('create-account', student)} className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">Tạo tài khoản</button> : null}
         {[['transfer', 'Chuyển lớp'], ['reserve', 'Bảo lưu'], ['stop', 'Nghỉ học'], ['extend', 'Gia hạn']].map(([type, name]) => <button type="button" key={type} onClick={() => onOpenModal(type, student)} disabled={type === 'reserve' ? student.statusValue !== 'active' : type === 'transfer' ? student.statusValue !== 'active' || !student.enrollments?.some((item) => item.status === 'active') : !['active', 'reserved'].includes(student.statusValue) || (type === 'extend' && !student.enrollments?.length)} className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-semibold text-blue-700 disabled:opacity-40">{name}</button>)}
       </div> : null}
       {loading || (!data && !error) ? <p role="status" className="py-5 text-sm text-slate-500">Đang tải hồ sơ…</p> : null}

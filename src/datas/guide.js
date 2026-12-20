@@ -31,6 +31,7 @@ export const guideSections = [
     description: 'Quản lý hồ sơ học viên và theo dõi lớp học, học phí, quá trình học tập.',
     steps: [
       'Mở “Danh sách học viên”, tìm và chọn học viên để xem hồ sơ.',
+      'Trong “Hồ sơ học viên”, SUPER_ADMIN chọn “Chuyển chi nhánh” cho học viên học thử và có thể gán Sale phụ trách.',
       'Trong “Hồ sơ học viên”, dùng ô tìm kiếm theo tên, mã hoặc số điện thoại để chuyển nhanh sang học viên khác.',
       'Trước khi thêm học viên, tạo khóa học và lớp tương ứng nếu chưa có. Lớp cần ở trạng thái đang học hoặc sắp khai giảng.',
       'Chọn “Thêm học viên”, điền các trường bắt buộc rồi chọn khóa học và lớp tương ứng.',

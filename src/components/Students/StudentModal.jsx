@@ -32,6 +32,11 @@ function StudentModal({ modal, configs, selectedStudent, filters, directories, d
   const [submitError, setSubmitError] = useState('')
   const creating = modal === 'add'
   const deleting = modal === 'delete'
+  const transferring = modal === 'transfer-branch'
+  const branches = transferring
+    ? directories.branches.filter((branch) => branch.status === 'active' && branch.id !== selectedStudent.branchId && !branch.code?.startsWith('DEMO-'))
+    : directories.branches
+  const targetBranchId = transferring && branches.some((branch) => branch.id === defaultBranchId) ? defaultBranchId : ''
   const { register, reset, control, setValue, handleSubmit, formState: { errors, isSubmitting } } = useForm({ defaultValues: { code: '', name: '', gender: '', birthDate: '', phone: '', email: '', parent: '', parentPhone: '', courseId: '', classId: '', branchId: '', assignedSaleUserId: '', statusValue: '', enrollmentDate: '', reason: '' } })
   const branchId = useWatch({ control, name: 'branchId' })
   const saleUserId = useWatch({ control, name: 'assignedSaleUserId' })
@@ -52,17 +57,18 @@ function StudentModal({ modal, configs, selectedStudent, filters, directories, d
 
   useEffect(() => {
     const source = modal === 'add' ? null : selectedStudent
-    reset({ code: source?.code || '', name: source?.name || '', gender: source?.gender || '', birthDate: inputDate(source?.birthDate), phone: source?.phone || '', email: source?.email || '', parent: source?.parent || '', parentPhone: source?.parentPhone || '', courseId: source?.courseId || '', classId: source?.classId || '', branchId: source?.branchId || (modal === 'add' ? defaultBranchId : ''), assignedSaleUserId: source?.assignedSaleUserId || '', statusValue: source?.statusValue || '', enrollmentDate: modal === 'add' ? todayInputDate() : inputDate(source?.enrollmentDate), reason: source?.note || '' })
+    if (transferring) reset({ branchId: targetBranchId, assignedSaleUserId: '' })
+    else reset({ code: source?.code || '', name: source?.name || '', gender: source?.gender || '', birthDate: inputDate(source?.birthDate), phone: source?.phone || '', email: source?.email || '', parent: source?.parent || '', parentPhone: source?.parentPhone || '', courseId: source?.courseId || '', classId: source?.classId || '', branchId: source?.branchId || (modal === 'add' ? defaultBranchId : ''), assignedSaleUserId: source?.assignedSaleUserId || '', statusValue: source?.statusValue || '', enrollmentDate: modal === 'add' ? todayInputDate() : inputDate(source?.enrollmentDate), reason: source?.note || '' })
     setSubmitError('')
     setQuickModal(null)
     setQuickError('')
     setPendingSelection(null)
-  }, [reset, modal, selectedStudent, defaultBranchId])
+  }, [reset, modal, selectedStudent, defaultBranchId, transferring, targetBranchId])
 
   useEffect(() => {
     let cancelled = false
     setSaleOptions([]); setSalesError(''); setSalesLoading(false)
-    if (!canAssignSale || !branchId || !['add', 'edit'].includes(modal)) return
+    if (!canAssignSale || !branchId || !['add', 'edit', 'transfer-branch'].includes(modal)) return
     setSalesLoading(true)
     getStudentSaleOptions(branchId)
       .then((items) => { if (!Array.isArray(items)) throw new Error('Danh sách Sale không đúng định dạng'); if (!cancelled) setSaleOptions(items) })
@@ -76,6 +82,29 @@ function StudentModal({ modal, configs, selectedStudent, filters, directories, d
   const fieldClass = 'mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-slate-50'
   const error = (name) => errors[name] ? <p className="mt-1 text-xs text-red-600">{errors[name].message}</p> : null
   const textField = (name, title, type = 'text', required = false) => <label className="block text-sm font-semibold" key={name}>{title}{required ? ' *' : ''}<input type={type} className={fieldClass} {...register(name, { required: required ? `Vui lòng nhập ${title.toLowerCase()}` : false })} />{error(name)}</label>
+  const branchField = () => (
+    <label className="block text-sm font-semibold">{transferring ? 'Chi nhánh' : 'Cơ sở *'}
+      <select className={fieldClass} {...register('branchId', {
+        required: 'Vui lòng chọn cơ sở',
+        onChange: () => { setValue('assignedSaleUserId', ''); setSaleOptions([]); setSubmitError('') },
+      })}>
+        <option value="">{transferring ? 'Chọn chi nhánh' : 'Chọn cơ sở'}</option>
+        {branches.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+      </select>
+      {error('branchId')}
+    </label>
+  )
+  const saleField = () => canAssignSale ? <div>
+    <label className="block text-sm font-semibold">Sale phụ trách
+      <select className={fieldClass} disabled={!branchId || salesLoading || Boolean(salesError)} {...register('assignedSaleUserId')}>
+        <option value="">{transferring ? 'Chưa gán' : 'Chưa có Sale'}</option>
+        {!transferring && saleUserId && !saleOptions.some((item) => item.userId === saleUserId) ? <option value={saleUserId}>Sale hiện tại</option> : null}
+        {saleOptions.map((item) => <option key={item.userId} value={item.userId}>{item.name}</option>)}
+      </select>
+    </label>
+    <p className="mt-1 text-xs text-slate-500">{salesLoading ? 'Đang tải danh sách Sale…' : !branchId ? 'Chọn cơ sở để xem Sale.' : 'Có thể để trống và gán Sale sau.'}</p>
+    {salesError ? <p role="alert" className="mt-1 text-xs text-red-600">{salesError} <button type="button" className="underline" onClick={() => setSalesVersion((value) => value + 1)}>Thử lại</button></p> : null}
+  </div> : null
   const submit = handleSubmit(async (values) => {
     setSubmitError('')
     try { await onSubmit(modal, { ...values, assignedSaleUserId: saleUserId }, selectedStudent) }
@@ -112,14 +141,18 @@ function StudentModal({ modal, configs, selectedStudent, filters, directories, d
     <section role="dialog" aria-modal="true" aria-labelledby="student-modal-title" className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-white shadow-2xl">
       <header className="flex items-start justify-between border-b border-slate-200 p-6"><div><h2 id="student-modal-title" className="text-lg font-semibold">{config.title}</h2><p className="mt-1 text-sm text-slate-500">{creating ? 'Nhập thông tin học viên mới. Tài khoản học sinh được tạo kèm với email này, mật khẩu ban đầu: 123456.' : selectedStudent?.name}</p></div><button type="button" aria-label="Đóng modal" disabled={isSubmitting} onClick={onClose} className="rounded-lg border p-2 disabled:opacity-40"><X size={18} /></button></header>
       <form onSubmit={submit} className="space-y-5 p-6">
-        {deleting ? <p className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700">Bạn có chắc chắn muốn xóa vĩnh viễn học viên {selectedStudent?.name} và các dữ liệu liên quan?</p> : <fieldset disabled={isSubmitting} className="space-y-5">
+        {transferring ? <fieldset disabled={isSubmitting} className="space-y-5">
+          {branchField()}
+          {!branches.length && <p className="text-sm text-amber-700">Không có chi nhánh phù hợp để chuyển.</p>}
+          {saleField()}
+        </fieldset> : deleting ? <p className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700">Bạn có chắc chắn muốn xóa vĩnh viễn học viên {selectedStudent?.name} và các dữ liệu liên quan?</p> : <fieldset disabled={isSubmitting} className="space-y-5">
           {creating ? <p className="rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-800"><strong>Hướng dẫn:</strong> Tạo khóa học trước khi thêm học viên. Sau đó chọn khóa học và lớp học tương ứng bên dưới.</p> : null}
           <h3 className="font-semibold text-blue-700">Thông tin học viên</h3>
           <div className="grid gap-4 md:grid-cols-2">
             {textField('code', 'Mã học viên')}{textField('name', 'Họ tên', 'text', true)}
             <label className="block text-sm font-semibold">Giới tính<select className={fieldClass} {...register('gender')}><option value="">Chọn giới tính</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option><option value="Khác">Khác</option></select></label>
             {textField('birthDate', 'Ngày sinh', 'date')}{textField('phone', 'Số điện thoại', 'tel', creating)}<div>{textField('email', 'Email đăng nhập', 'email', true)}{creating ? <p className="mt-1 text-xs font-normal text-slate-500">Nhập email để tạo tài khoản đăng nhập cho học viên.</p> : null}</div>{textField('enrollmentDate', 'Ngày nhập học', 'date', creating)}
-            <label className="block text-sm font-semibold">Cơ sở *<select className={fieldClass} {...register('branchId', { required: 'Vui lòng chọn cơ sở', onChange: () => { setValue('assignedSaleUserId', ''); setSaleOptions([]) } })}><option value="">Chọn cơ sở</option>{directories.branches.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>{error('branchId')}</label>
+            {branchField()}
           </div>
           <h3 className="font-semibold text-blue-700">Phụ huynh và liên hệ</h3>
           <div className="grid gap-4 md:grid-cols-2">{textField('parent', 'Phụ huynh')}{textField('parentPhone', 'SĐT phụ huynh', 'tel')}</div>
@@ -131,14 +164,14 @@ function StudentModal({ modal, configs, selectedStudent, filters, directories, d
               <label className="block text-sm font-semibold">Trạng thái *<select className={fieldClass} {...register('statusValue', { required: 'Vui lòng chọn trạng thái' })}><option value="">Chọn trạng thái</option>{filters.statuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select>{error('statusValue')}</label>
             </> : <div className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600 md:col-span-2"><p>Lớp học: {selectedStudent?.className || '—'} · Trạng thái: {selectedStudent?.status || '—'}</p><p className="mt-1">Dùng menu Nghiệp vụ để chuyển lớp, bảo lưu, nghỉ học hoặc gia hạn.</p></div>}
             <div className="text-sm"><p className="font-semibold">Giáo viên theo lớp</p><p className="mt-2 text-slate-600">{creating ? classroom?.teacherNames || '—' : selectedStudent?.teacher || '—'}</p></div>
-            {canAssignSale ? <div><label className="block text-sm font-semibold">Sale phụ trách<select className={fieldClass} disabled={!branchId || salesLoading || Boolean(salesError)} {...register('assignedSaleUserId')}><option value="">Chưa có Sale</option>{saleUserId && !saleOptions.some((item) => item.userId === saleUserId) ? <option value={saleUserId}>Sale hiện tại</option> : null}{saleOptions.map((item) => <option key={item.userId} value={item.userId}>{item.name}</option>)}</select></label><p className="mt-1 text-xs text-slate-500">{salesLoading ? 'Đang tải danh sách Sale…' : !branchId ? 'Chọn cơ sở để xem Sale.' : 'Có thể để trống và gán Sale sau.'}</p>{salesError ? <p role="alert" className="mt-1 text-xs text-red-600">{salesError} <button type="button" className="underline" onClick={() => setSalesVersion((value) => value + 1)}>Thử lại</button></p> : null}</div> : null}
+            {saleField()}
           </div>
           <label className="block text-sm font-semibold">Ghi chú<textarea rows={3} className={fieldClass} {...register('reason')} /></label>
         </fieldset>}
         {submitError ? <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{submitError}</p> : null}
         <footer className="sticky bottom-0 -mx-6 -mb-6 flex justify-end gap-3 border-t border-slate-200 bg-slate-50/95 px-6 py-4 backdrop-blur-sm">
           <button type="button" disabled={isSubmitting} onClick={onClose} className="ui-button h-11 min-w-24 flex-1 sm:flex-none">Hủy</button>
-          <button type="submit" disabled={isSubmitting || salesLoading} className={`ui-button h-11 min-w-40 flex-1 shadow-sm sm:flex-none ${deleting ? 'ui-button-danger' : 'ui-button-primary'}`}>
+          <button type="submit" disabled={isSubmitting || salesLoading || (transferring && !branchId)} className={`ui-button h-11 min-w-40 flex-1 shadow-sm sm:flex-none ${deleting ? 'ui-button-danger' : 'ui-button-primary'}`}>
             {isSubmitting ? <LoaderCircle size={17} className="animate-spin" aria-hidden="true"/> : deleting ? <Trash2 size={17} aria-hidden="true"/> : <Save size={17} aria-hidden="true"/>}
             {isSubmitting ? 'Đang lưu…' : config.submitText}
           </button>

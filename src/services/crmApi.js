@@ -42,6 +42,13 @@ export function getStudentSaleOptions(branchId) {
   return apiClient.get('/student/sale-options', { params: { branchId } })
 }
 
+export function transferStudentBranch(studentId, branchId, saleUserId) {
+  return apiClient.post(`/student/${studentId}/transfer-branch`, {
+    branchId,
+    ...(saleUserId ? { saleUserId } : {}),
+  })
+}
+
 export function assignStudentSale(studentId, saleUserId) {
   return apiClient.patch(`/student/${studentId}/sale`, { saleUserId })
 }

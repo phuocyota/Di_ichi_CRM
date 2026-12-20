@@ -22,6 +22,7 @@ export const profileTabs = ['Thông tin', 'Phụ huynh', 'Khóa học', 'Điểm
 export const modalConfigs = {
   add: { title: 'Thêm học viên', submitText: 'Lưu học viên' },
   edit: { title: 'Cập nhật học viên', submitText: 'Cập nhật' },
+  'transfer-branch': { title: 'Chuyển chi nhánh', submitText: 'Xác nhận chuyển chi nhánh' },
   transfer: { title: 'Chuyển lớp', submitText: 'Xác nhận chuyển lớp' },
   reserve: { title: 'Bảo lưu', submitText: 'Xác nhận bảo lưu' },
   stop: { title: 'Nghỉ học', submitText: 'Xác nhận nghỉ học' },

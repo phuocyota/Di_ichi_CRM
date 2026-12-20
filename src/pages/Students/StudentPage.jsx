@@ -25,7 +25,8 @@ import {
   getStudentSummary,
   indexById,
   initials,
-  listAllResource
+  listAllResource,
+  transferStudentBranch
 } from '../../services/crmApi.js'
 import {
   importStudents,
@@ -88,6 +89,7 @@ function StudentPage() {
   const [summaryError, setSummaryError] = useState('')
   const [studentsLoading, setStudentsLoading] = useState(false)
   const [studentsError, setStudentsError] = useState('')
+  const [preferredBranchId, setPreferredBranchId] = useState('')
   const [modal, setModal] = useState(null)
   const [importResult, setImportResult] = useState(null)
   const [profileVersion, setProfileVersion] = useState(0)
@@ -341,6 +343,9 @@ function StudentPage() {
         classes: directories.classes
       })
       warnings = result.warnings
+    } else if (type === 'transfer-branch') {
+      await transferStudentBranch(student.id, values.branchId, values.assignedSaleUserId)
+      successMessage = 'Đã chuyển chi nhánh'
     } else if (type === 'create-account') {
       const account = await createStudentAccount(student, values.email)
       successMessage = `Đã tạo tài khoản học sinh: ${account.email}`
@@ -372,7 +377,7 @@ function StudentPage() {
       )
   }
 
-  const handleOpenModal = async (type, student = selectedStudent) => {
+  const handleOpenModal = async (type, student = selectedStudent, preferredId = '') => {
     if (type === 'import') {
       setModal(type)
       return
@@ -400,6 +405,11 @@ function StudentPage() {
         throw new Error(
           'Học viên đã có tài khoản hoặc bạn chưa có quyền tạo tài khoản.'
         )
+      if (type === 'transfer-branch') {
+        if (currentUser?.role !== 'SUPER_ADMIN' || selected.statusValue !== 'trial')
+          throw new Error('Chỉ SUPER_ADMIN được chuyển chi nhánh cho học viên học thử.')
+        setPreferredBranchId(preferredId)
+      }
       if (type !== 'add') setSelectedStudent(selected)
       setModal(type)
     } catch (error) {
@@ -534,6 +544,7 @@ function StudentPage() {
             tabs={profileTabs}
             realtimeEnabled={!modal}
             canManage={canAssignSale}
+            canTransferBranch={currentUser?.role === 'SUPER_ADMIN'}
             onOpenModal={handleOpenModal}
           />
         </>
@@ -547,12 +558,13 @@ function StudentPage() {
         />
       ) : null}
       <StudentModal
-        modal={['add', 'edit', 'delete'].includes(modal) ? modal : null}
+        key={modal === 'transfer-branch' ? 'transfer-branch' : 'student'}
+        modal={['add', 'edit', 'delete', 'transfer-branch'].includes(modal) ? modal : null}
         configs={modalConfigs}
         selectedStudent={modal === 'add' ? null : selectedStudent}
         filters={effectiveFilters}
         directories={directories}
-        defaultBranchId={currentUser?.branchId || ''}
+        defaultBranchId={modal === 'transfer-branch' ? preferredBranchId : currentUser?.branchId || ''}
         onCreateCourseClass={handleCreateCourseClass}
         canAssignSale={canAssignSale}
         onClose={() => setModal(null)}
