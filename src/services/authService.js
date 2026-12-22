@@ -7,6 +7,10 @@ import apiClient, {
 export async function signIn({ email, password }) {
   removeStoredSession()
   const result = await apiClient.post('/auth/login', { email, password })
+  return saveLoginSession(result, email)
+}
+
+export function saveLoginSession(result, email) {
   setAccessToken(result?.accessToken)
 
   const user = {
