@@ -60,7 +60,7 @@ function ScheduleCalendar({
     const item = event.extendedProps
 
     return (
-      <div className="min-w-0 space-y-1 overflow-hidden px-1 py-0.5 text-[11px] leading-tight">
+      <div className="min-w-0 space-y-1 overflow-hidden px-1 py-0.5 text-[13px] leading-tight">
         <div className="truncate font-semibold">{item.className}</div>
         <div className="truncate font-semibold opacity-95">{item.course}</div>
         <div className="flex min-w-0 items-center gap-1 truncate opacity-95">

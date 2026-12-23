@@ -16,7 +16,7 @@
   background-size: 16px;
   color: #344054;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
   text-overflow: ellipsis;
@@ -63,7 +63,7 @@
     margin-inline-start: auto;
     flex-shrink: 0;
     color: #808fa4;
-    font-size: 12px;
+    font-size: 14px;
     transition: rotate 140ms ease;
   }
   :root select:not([multiple]):not([size]):open::picker-icon,
@@ -82,8 +82,8 @@
     border-radius: 12px;
     background: #fff;
     color: #344054;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-    font-size: 13px;
+    font-family: "Baloo 2", Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 15px;
     font-weight: 500;
     line-height: 1.5;
     box-shadow: 0 14px 36px #192e4d1c, 0 3px 8px #192e4d08;
@@ -138,7 +138,7 @@
   :root select:not([multiple])[size='1'] optgroup {
     padding: 4px;
     color: #667085;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
   }
 }

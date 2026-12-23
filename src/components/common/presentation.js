@@ -68,14 +68,14 @@ export function statusInfo(value, context = 'general') {
 
 export const chartStyle = {
   grid: 'var(--ui-border)',
-  axis: { fontSize: 11, fill: 'var(--ui-secondary)' },
+  axis: { fontSize: 13, fill: 'var(--ui-secondary)' },
   tooltip: {
     borderRadius: 12,
     border: '1px solid var(--ui-border)',
     background: 'var(--ui-surface)',
     color: 'var(--ui-ink)',
     boxShadow: '0 8px 24px #0f172a14',
-    fontSize: 12,
+    fontSize: 14,
     padding: '12px 16px'
   }
 }

@@ -123,7 +123,7 @@ export default function NotificationPopover() {
       >
         <Bell size={19} />
         {unread + alerts.length + workScheduleAlerts.length > 0 && (
-          <span className="absolute -right-1 -top-1 rounded-full border-2 border-white bg-red-600 px-1.5 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 rounded-full border-2 border-white bg-red-600 px-1.5 text-[12px] font-bold text-white">
             {unread + alerts.length + workScheduleAlerts.length}
           </span>
         )}
@@ -247,7 +247,7 @@ export default function NotificationPopover() {
                   <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-slate-600">
                     {r.content}
                   </p>
-                  <p className="mt-2 text-[11px] text-slate-400">
+                  <p className="mt-2 text-[13px] text-slate-400">
                     {new Date(r.createdAt).toLocaleString("vi-VN")}
                   </p>
                   <div className="mt-2 flex gap-3">

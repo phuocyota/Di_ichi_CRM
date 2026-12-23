@@ -87,7 +87,7 @@ export default function MainLayout() {
             data-module={item.path.slice(1)}
             onClick={mobile ? () => setIsMobileNavOpen(false) : undefined}
             className={() =>
-              `ui-nav-item group flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition ${collapsed && !mobile ? 'justify-center !px-2' : ''}`
+              `ui-nav-item group flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium transition ${collapsed && !mobile ? 'justify-center !px-2' : ''}`
             }
           >
             <Icon size={19} className="ui-nav-icon shrink-0" aria-hidden="true" />
@@ -106,7 +106,7 @@ export default function MainLayout() {
       <div className="min-w-0">
         <BrandLogo compact />
         {(!collapsed || mobile) && (
-          <p className="mt-2 text-center text-[11px] text-slate-400">
+          <p className="mt-2 text-center text-[13px] text-slate-400">
             Cổng quản trị trung tâm
           </p>
         )}
@@ -129,7 +129,7 @@ export default function MainLayout() {
         type="button"
         onClick={logout}
         title="Đăng xuất"
-        className={`flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 hover:bg-brand-50 hover:text-brand-700 ${collapsed && !mobile ? 'justify-center' : ''}`}
+        className={`flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-[15px] font-medium text-slate-500 hover:bg-brand-50 hover:text-brand-700 ${collapsed && !mobile ? 'justify-center' : ''}`}
       >
         <LogOut size={18} />
         <span className={collapsed && !mobile ? 'sr-only' : ''}>Đăng xuất</span>
@@ -246,12 +246,12 @@ export default function MainLayout() {
               </span>
               <div className="max-w-40">
                 <p
-                  className="truncate text-[13px] font-semibold text-slate-800"
+                  className="truncate text-[15px] font-semibold text-slate-800"
                   title={user?.name}
                 >
                   {user?.name || 'Quản trị viên'}
                 </p>
-                <p className="truncate text-[11px] text-slate-400">
+                <p className="truncate text-[13px] text-slate-400">
                   {user?.position || 'Quản lý trung tâm'}
                 </p>
               </div>
