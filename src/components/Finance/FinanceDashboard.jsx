@@ -144,7 +144,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
             <h2 className="text-lg font-black text-ink-900">Giao dịch gần đây</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">Các phiếu thu và khoản thanh toán mới nhất.</p>
           </div>
-          <button type="button" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('createReceipt')}>
+          <button type="button" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('createReceipt')}>
             Tạo phiếu thu
           </button>
         </div>

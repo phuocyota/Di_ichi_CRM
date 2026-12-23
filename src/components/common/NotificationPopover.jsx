@@ -173,7 +173,7 @@ export default function NotificationPopover() {
                 <button
                   key={v}
                   onClick={() => setFilter(v)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filter === v ? "bg-brand-500 text-ink-900" : "bg-slate-100 text-slate-600"}`}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filter === v ? "bg-brand-500 text-white" : "bg-slate-100 text-slate-600"}`}
                 >
                   {l}
                 </button>

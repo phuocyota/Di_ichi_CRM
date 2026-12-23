@@ -11,7 +11,7 @@ function NotFoundPage() {
         </p>
         <Link
           to="/dashboard"
-          className="mt-6 inline-flex h-11 items-center rounded bg-brand-500 px-5 text-sm font-semibold text-ink-900 transition hover:bg-brand-600"
+          className="mt-6 inline-flex h-11 items-center rounded bg-brand-500 px-5 text-sm font-semibold text-white transition hover:bg-brand-600"
         >
           Quay về tổng quan
         </Link>

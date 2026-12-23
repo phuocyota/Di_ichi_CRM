@@ -359,7 +359,7 @@ function ScheduleModal({
               <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>
                 Hủy
               </button>
-              <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold ${config.intent === 'danger' ? 'text-white bg-red-600 hover:bg-red-700' : 'text-ink-900 bg-brand-500 hover:bg-brand-600'}`}>
+              <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold ${config.intent === 'danger' ? 'text-white bg-red-600 hover:bg-red-700' : 'text-white bg-brand-500 hover:bg-brand-600'}`}>
                 {config.submitText}
               </button>
             </div>

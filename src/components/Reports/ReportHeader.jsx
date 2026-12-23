@@ -35,7 +35,7 @@ function ReportHeader({ activeTab, tabs, keyword, filters, onTabChange, onKeywor
                 onChange={(event) => onKeywordChange(event.target.value)}
               />
             </div>
-            <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('filter')}>
+            <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('filter')}>
               <Filter size={18} aria-hidden="true" />
               Bộ lọc
             </button>
@@ -73,7 +73,7 @@ function ReportHeader({ activeTab, tabs, keyword, filters, onTabChange, onKeywor
             type="button"
             className={[
               'inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition',
-              activeTab === tab.key ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
+              activeTab === tab.key ? 'bg-brand-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
             ].join(' ')}
             onClick={() => onTabChange(tab.key)}
           >

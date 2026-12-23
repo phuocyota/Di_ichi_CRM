@@ -86,7 +86,7 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
 
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
         <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => reset({ period: 'month', fromDate: '', toDate: '', branch: '', course: '', className: '', teacher: '', staff: '', status: '' })}>Đặt lại</button>
-        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">
+        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600">
           <SlidersHorizontal size={18} aria-hidden="true" />
           Áp dụng lọc
         </button>
@@ -113,7 +113,7 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
 
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
         <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Đóng</button>
-        <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600" onClick={onPrint}>
+        <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600" onClick={onPrint}>
           <Printer size={18} aria-hidden="true" />
           In chi tiết
         </button>
@@ -164,7 +164,7 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
       </label>
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
         <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Hủy</button>
-        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">
+        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600">
           <Send size={18} aria-hidden="true" />
           Chia sẻ
         </button>

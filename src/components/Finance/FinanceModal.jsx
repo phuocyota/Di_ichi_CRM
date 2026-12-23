@@ -110,7 +110,7 @@ function FinanceModal({ modal, tuition, paymentMethods, collectors, onClose, onS
 
           <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
             <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Hủy</button>
-            <button type="submit" className="h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">Ghi nhận thu tiền</button>
+            <button type="submit" className="h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-white hover:bg-brand-600">Ghi nhận thu tiền</button>
           </div>
         </form>
       </div>

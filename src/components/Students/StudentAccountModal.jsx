@@ -24,7 +24,7 @@ export default function StudentAccountModal({ student, onClose, onSubmit }) {
         {student.statusValue !== 'active' && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Tài khoản sẽ được tạo. Học viên cần ở trạng thái Đang học để đăng nhập.</p>}
         {student.hasAccount === true && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Học viên đã có tài khoản đăng nhập.</p>}
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={busy} onClick={onClose} className="rounded-xl border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={busy || !email.trim() || student.hasAccount === true} className="rounded-xl bg-brand-500 hover:bg-brand-600 px-4 py-2.5 font-semibold text-ink-900 disabled:opacity-40">{busy ? 'Đang tạo…' : 'Tạo tài khoản'}</button></footer>
+        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={busy} onClick={onClose} className="rounded-xl border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={busy || !email.trim() || student.hasAccount === true} className="rounded-xl bg-brand-500 hover:bg-brand-600 px-4 py-2.5 font-semibold text-white disabled:opacity-40">{busy ? 'Đang tạo…' : 'Tạo tài khoản'}</button></footer>
       </form>
     </section>
   </div>

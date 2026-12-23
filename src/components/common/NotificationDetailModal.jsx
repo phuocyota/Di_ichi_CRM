@@ -96,7 +96,7 @@ function NotificationDetailModal({ notification, onClose }) {
           </button>
           <button
             type="button"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm transition hover:bg-brand-600"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-brand-500 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-brand-600"
           >
             {notification.actionLabel}
           </button>

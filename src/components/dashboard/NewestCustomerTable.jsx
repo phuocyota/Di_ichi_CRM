@@ -79,7 +79,7 @@ function CustomerDetailModal({ customer, onClose }) {
                 type="button"
                 className={[
                   'w-full rounded-xl px-3 py-2 text-left text-sm font-bold transition',
-                  activeSection === section.title ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50',
+                  activeSection === section.title ? 'bg-brand-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50',
                 ].join(' ')}
                 onClick={() => setActiveSection(section.title)}
               >
@@ -90,7 +90,7 @@ function CustomerDetailModal({ customer, onClose }) {
               type="button"
               className={[
                 'w-full rounded-xl px-3 py-2 text-left text-sm font-bold transition',
-                activeSection === 'Lịch sử chăm sóc' ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50',
+                activeSection === 'Lịch sử chăm sóc' ? 'bg-brand-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-brand-50',
               ].join(' ')}
               onClick={() => setActiveSection('Lịch sử chăm sóc')}
             >

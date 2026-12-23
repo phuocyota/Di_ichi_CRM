@@ -64,7 +64,7 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
                 <div className="rounded-xl border border-brand-200 bg-white p-4">
                   <h3 className="text-base font-black text-ink-900">Thao tác nhanh</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600" onClick={() => onCollectPayment(tuition)}>
+                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-white hover:bg-brand-600" onClick={() => onCollectPayment(tuition)}>
                       <ReceiptText size={16} /> Thu tiền
                     </button>
                     <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100" onClick={() => onPrintReceipt(payments[0])} disabled={!payments.length}>

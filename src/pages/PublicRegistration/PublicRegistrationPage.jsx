@@ -19,7 +19,7 @@ const programs = [
   { name: 'Tin học ICDL', icon: Monitor, color: 'bg-sky-50 text-sky-700' },
 ]
 const grades = [...Array.from({ length: 9 }, (_, index) => `Lớp ${index + 1}`), 'Khác']
-const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 font-bold text-ink-900 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60'
+const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 font-bold text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60'
 const control = 'mt-1.5 block min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-ink-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/45 aria-invalid:border-red-500'
 const maxLength = (value) => ({ value, message: `Vui lòng nhập tối đa ${value} ký tự.` })
 const trim = (value) => value.trim()

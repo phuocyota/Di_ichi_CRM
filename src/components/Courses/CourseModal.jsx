@@ -283,11 +283,11 @@ function CourseModal({
             <button disabled={saving} type="submit" name="scheduleMode" value="planned" className="h-10 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100">
               {saving ? 'Đang lưu...' : 'Tạo lịch dự kiến'}
             </button>
-            <button disabled={saving} type="submit" name="scheduleMode" value="actual" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600">
+            <button disabled={saving} type="submit" name="scheduleMode" value="actual" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-black text-white hover:bg-brand-600">
               {saving ? 'Đang lưu...' : 'Tạo lịch thực tế'}
             </button>
           </> : !isReadonly ? (
-            <button disabled={saving} type="submit" className={`h-10 rounded-xl px-4 text-sm font-black ${isDelete ? 'text-white bg-red-600 hover:bg-red-700' : 'text-ink-900 bg-brand-500 hover:bg-brand-600'}`}>
+            <button disabled={saving} type="submit" className={`h-10 rounded-xl px-4 text-sm font-black ${isDelete ? 'text-white bg-red-600 hover:bg-red-700' : 'text-white bg-brand-500 hover:bg-brand-600'}`}>
               {saving ? 'Đang lưu...' : isDelete ? 'Xóa' : 'Lưu'}
             </button>
           ) : null}

@@ -85,7 +85,7 @@ function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="h-12 w-full rounded-xl bg-brand-500 text-sm font-semibold text-ink-900 transition hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
+          className="h-12 w-full rounded-xl bg-brand-500 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
         >
           {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
         </button>

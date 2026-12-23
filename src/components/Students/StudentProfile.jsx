@@ -95,7 +95,7 @@ function StudentProfile({ student, tabs, canManage, canTransferBranch, onOpenMod
         <div><h2 className="text-xl font-semibold text-ink-900">{student.name}</h2><p className="mt-1 text-sm font-semibold text-brand-700">{student.code}</p></div>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-2">
-        {tabs.map((tab) => <button key={tab} type="button" onClick={() => { setActiveTab(tab); setPage(1) }} className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === tab ? 'bg-brand-500 hover:bg-brand-600 text-ink-900' : 'bg-slate-100 text-slate-600'}`}>{tab}</button>)}
+        {tabs.map((tab) => <button key={tab} type="button" onClick={() => { setActiveTab(tab); setPage(1) }} className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold ${activeTab === tab ? 'bg-brand-500 hover:bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'}`}>{tab}</button>)}
       </div>
       {canManage ? <div className="flex flex-wrap gap-2">
         {canTransferBranch && (data?.student.status ?? student.statusValue) === 'trial' ? (

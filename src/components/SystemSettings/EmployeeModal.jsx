@@ -407,7 +407,7 @@ export default function EmployeeModal({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-xl bg-brand-500 hover:bg-brand-600 px-4 py-2 font-semibold text-ink-900 disabled:opacity-50"
+                className="rounded-xl bg-brand-500 hover:bg-brand-600 px-4 py-2 font-semibold text-white disabled:opacity-50"
               >
                 {busy ? 'Đang lưu…' : 'Lưu'}
               </button>

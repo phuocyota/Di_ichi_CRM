@@ -236,7 +236,7 @@ function FinanceRevenue({ tuitions, payments, paymentMethods }) {
           <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100" onClick={() => { setFilters(defaultFilters); setPage(1) }}>
             <RefreshCcw size={16} aria-hidden="true" /> Làm mới
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600" onClick={exportExcel}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-white hover:bg-brand-600" onClick={exportExcel}>
             <Download size={16} aria-hidden="true" /> Xuất Excel
           </button>
         </div>

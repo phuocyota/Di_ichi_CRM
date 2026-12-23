@@ -32,7 +32,7 @@ function MarketingSalesHeader({ activeTab, tabs, keyword, onKeywordChange, onTab
             type="button"
             className={[
               'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-bold transition',
-              activeTab === tab.key ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
+              activeTab === tab.key ? 'bg-brand-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
             ].join(' ')}
             onClick={() => onTabChange(tab.key)}
           >

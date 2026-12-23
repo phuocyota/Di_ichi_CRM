@@ -69,7 +69,7 @@
   :root select:not([multiple]):not([size]):open::picker-icon,
   :root select:not([multiple])[size='1']:open::picker-icon {
     rotate: 180deg;
-    color: var(--ui-primary-text, #874b00);
+    color: var(--ui-primary-text, #b93600);
   }
   :root select:not([multiple]):not([size])::picker(select),
   :root select:not([multiple])[size='1']::picker(select) {
@@ -116,8 +116,8 @@
   }
   :root select:not([multiple]):not([size]) option:checked,
   :root select:not([multiple])[size='1'] option:checked {
-    background: var(--ui-primary-soft, #fefce8);
-    color: var(--ui-primary-text, #874b00);
+    background: var(--ui-primary-soft, #fff7ed);
+    color: var(--ui-primary-text, #b93600);
     font-weight: 600;
   }
   :root select:not([multiple]):not([size]) option::checkmark,
@@ -126,7 +126,7 @@
     order: 1;
     margin-inline-start: auto;
     flex-shrink: 0;
-    color: var(--ui-primary-text, #874b00);
+    color: var(--ui-primary-text, #b93600);
     font-weight: 700;
   }
   :root select:not([multiple]):not([size]) option:disabled,

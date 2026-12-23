@@ -32,7 +32,7 @@ function StudentOperationModal({ type, student, classes, onClose, onSubmit }) {
           <label className="block text-sm font-semibold">Lý do<textarea rows={3} maxLength={2000} className={fieldClass} disabled={isSubmitting} {...register('reason', { required: 'Vui lòng nhập lý do', validate: (value) => Boolean(value.trim()) || 'Vui lòng nhập lý do' })} />{message('reason')}</label>
         </>}
         {error ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
-        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={isSubmitting} onClick={onClose} className="rounded-lg border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={isSubmitting || ((type === 'transfer' || type === 'extend') && !enrollments.length)} className="rounded-lg bg-brand-500 hover:bg-brand-600 px-4 py-2.5 font-semibold text-ink-900 disabled:opacity-40">{isSubmitting ? 'Đang xử lý…' : isImport ? 'Tải lên' : 'Xác nhận'}</button></footer>
+        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={isSubmitting} onClick={onClose} className="rounded-lg border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={isSubmitting || ((type === 'transfer' || type === 'extend') && !enrollments.length)} className="rounded-lg bg-brand-500 hover:bg-brand-600 px-4 py-2.5 font-semibold text-white disabled:opacity-40">{isSubmitting ? 'Đang xử lý…' : isImport ? 'Tải lên' : 'Xác nhận'}</button></footer>
       </form>
     </section>
   </div>

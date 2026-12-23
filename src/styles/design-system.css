@@ -26,7 +26,7 @@
   --ui-filter-surface: var(--ui-surface);
   --ui-primary-ring: var(--ui-focus-ring);
   --ui-focus-border: var(--ui-primary-hover);
-  --ui-focus-ring: rgb(237 178 0 / 45%);
+  --ui-focus-ring: rgb(255 105 0 / 35%);
   --ui-module: var(--ui-secondary);
   --ui-module-soft: var(--ui-canvas);
   --ui-control-border: var(--color-slate-300);
@@ -209,7 +209,7 @@
 .ui-button-primary {
   background: var(--ui-primary);
   border-color: var(--ui-primary);
-  color: var(--ui-ink);
+  color: #fff;
 }
 .ui-button-primary:hover:not(:disabled) {
   background: var(--ui-primary-hover);

@@ -52,7 +52,7 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
               </div>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-sm font-semibold text-ink-900" onClick={() => onOpenModal('edit', event)}>
+                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-sm font-semibold text-white" onClick={() => onOpenModal('edit', event)}>
                   <Pencil size={16} aria-hidden="true" />
                   Chỉnh sửa
                 </button>
@@ -127,7 +127,7 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Điểm danh</h3>
-                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-xs font-semibold text-ink-900" onClick={() => onOpenModal('attendance', event)}>
+                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-xs font-semibold text-white" onClick={() => onOpenModal('attendance', event)}>
                     <UserCheck size={15} aria-hidden="true" />
                     Bắt đầu điểm danh
                   </button>

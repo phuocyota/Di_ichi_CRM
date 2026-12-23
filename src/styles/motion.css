@@ -37,7 +37,7 @@
   @media (hover: hover) {
     :is(.ui-stat-card.is-clickable, .ll-card):hover {
       translate: 0 -3px;
-      border-color: #ffe02a;
+      border-color: #fdba74;
       box-shadow: 0 2px 4px rgb(7 20 43 / .04), 0 14px 32px rgb(7 20 43 / .1);
     }
   }
@@ -48,7 +48,7 @@
   }
   #root button:not(:disabled, .fixed, .absolute, .fc *):active { scale: .97; }
   .ui-button-primary:hover:not(:disabled),
-  button.bg-brand-500:hover:not(:disabled) { box-shadow: 0 6px 16px rgb(250 200 0 / .32); }
+  button.bg-brand-500:hover:not(:disabled) { box-shadow: 0 6px 16px rgb(245 73 0 / .3); }
   :is(button, a) > :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-right, .lucide-refresh-cw) {
     transition: translate var(--fx-base) var(--fx-ease), rotate var(--fx-slow) var(--fx-ease);
   }
