@@ -55,8 +55,8 @@ function StaffModal({ modal, config, staff, filters, onClose, onSubmit }) {
 
   if (!isOpen) return null
 
-  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
-  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
+  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
   const labelClass = 'text-sm font-semibold text-slate-700'
   const required = (message) => ({ required: message })
   const renderError = (field) => errors[field] ? <p className="mt-1 text-xs font-semibold text-red-600">{errors[field].message}</p> : null
@@ -253,30 +253,30 @@ function StaffModal({ modal, config, staff, filters, onClose, onSubmit }) {
 
     if (config.intent === 'export') {
       return (
-        <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
+        <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm font-semibold text-brand-700">
           Xuất dữ liệu giáo viên theo bộ lọc hiện tại. File xuất lấy từ dữ liệu đã tải từ máy chủ.
         </div>
       )
     }
 
     return (
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-blue-800">
+      <div className="rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm font-semibold text-brand-700">
         Xác nhận thao tác cho {staff?.name || 'giáo viên đã chọn'}.
       </div>
     )
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6">
       <div className="max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-xl border border-gray-300 bg-white shadow-2xl">
         <div className="flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-950">{config.title}</h2>
+            <h2 className="text-lg font-semibold text-ink-900">{config.title}</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               {staff?.name || 'Nhập thông tin giáo viên theo biểu mẫu.'}
             </p>
           </div>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-slate-50" aria-label="Đóng modal" onClick={onClose}>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-brand-50" aria-label="Đóng modal" onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -292,10 +292,10 @@ function StaffModal({ modal, config, staff, filters, onClose, onSubmit }) {
           ) : null}
 
           <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-            <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-100" onClick={onClose}>
+            <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>
               Hủy
             </button>
-            <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold text-white ${config.intent === 'danger' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
+            <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold ${config.intent === 'danger' ? 'text-white bg-red-600 hover:bg-red-700' : 'text-ink-900 bg-brand-500 hover:bg-brand-600'}`}>
               {config.submitText}
             </button>
           </div>

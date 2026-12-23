@@ -220,7 +220,7 @@ export default function ParentPage() {
                   'phone',
                   'Số điện thoại',
                   (r) => (
-                    <a className="text-blue-600" href={`tel:${r.phone}`}>
+                    <a className="text-brand-700" href={`tel:${r.phone}`}>
                       {r.phone}
                     </a>
                   )
@@ -268,7 +268,7 @@ export default function ParentPage() {
           </>
         ))}
       {selected && (
-        <section className="rounded-2xl border border-blue-100 bg-white p-5">
+        <section className="rounded-2xl border border-brand-200 bg-white p-5">
           <div className="flex justify-between">
             <h2 className="font-bold">Liên hệ: {selected.name}</h2>
             <button className={button} onClick={() => setSelected(null)}>

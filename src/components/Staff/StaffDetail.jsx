@@ -61,12 +61,12 @@ function StaffDetail({
     <section className="ui-card">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-lg font-semibold text-white">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-lg font-semibold text-ink-900">
             {staff.avatar}
           </span>
           <div>
-            <p className="text-sm font-semibold text-blue-700">{staff.code}</p>
-            <h2 className="mt-1 text-xl font-semibold text-slate-950">{staff.name}</h2>
+            <p className="text-sm font-semibold text-brand-700">{staff.code}</p>
+            <h2 className="mt-1 text-xl font-semibold text-ink-900">{staff.name}</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               {staff.position} / {staff.department}
             </p>
@@ -74,16 +74,16 @@ function StaffDetail({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('edit', staff)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('edit', staff)}>
             <Pencil size={16} /> Cập nhật
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('assignClass', staff)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('assignClass', staff)}>
             <Building2 size={16} /> Phân công lớp
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('notify', staff)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('notify', staff)}>
             <Bell size={16} /> Thông báo
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('printProfile', staff)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('printProfile', staff)}>
             <Printer size={16} /> In hồ sơ
           </button>
         </div>
@@ -96,7 +96,7 @@ function StaffDetail({
             type="button"
             className={[
               'shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition',
-              activeTab === tab ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+              activeTab === tab ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
             ].join(' ')}
             onClick={() => setActiveTab(tab)}
           >
@@ -106,14 +106,16 @@ function StaffDetail({
       </div>
 
       {activeTab === 'Thông tin' ? renderInfoCards([
-        ['Họ tên', staff.name],        ['Ngày sinh', staff.birthDate ? dayjs(staff.birthDate).format('DD/MM/YYYY') : 'Chưa cập nhật'],
+        ['Họ tên', staff.name],
+        ['Ngày sinh', staff.birthDate ? dayjs(staff.birthDate).format('DD/MM/YYYY') : 'Chưa cập nhật'],
         ['Giới tính', staff.gender],
         ['CCCD', staff.citizenId],
         ['Địa chỉ', staff.address],
         ['Điện thoại', staff.phone],
         ['Email', staff.email],
         ['Chức vụ', staff.position],
-        ['Bộ phận', staff.department],        ['Ngày vào làm', staff.startDate ? dayjs(staff.startDate).format('DD/MM/YYYY') : 'Chưa cập nhật'],
+        ['Bộ phận', staff.department],
+        ['Ngày vào làm', staff.startDate ? dayjs(staff.startDate).format('DD/MM/YYYY') : 'Chưa cập nhật'],
         ['Trạng thái', staff.status],
       ]) : null}
 

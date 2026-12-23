@@ -85,7 +85,7 @@ export default function ClassPlanConversionModal({
     }
   };
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/45 p-4">
       <form
         ref={dialogRef}
         tabIndex={-1}
@@ -126,7 +126,7 @@ export default function ClassPlanConversionModal({
             <span className="mb-2 inline-flex rounded-xl bg-emerald-50 p-2 text-emerald-700">
               <CalendarCheck size={21} />
             </span>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-ink-900">
               Chuyển sang lịch học thực tế
             </h2>
             <p className="mt-1 text-sm text-slate-500">{item.name}</p>

@@ -51,9 +51,9 @@ export default function QuickClassTeacherModal({ item, onClose, onCreated }) {
     }
   };
   const field =
-    "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-blue-300 focus:ring-2 focus:ring-blue-50";
+    "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/45";
   return (
-    <div className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[75] flex items-center justify-center bg-slate-950/45 p-4">
       <form
         onKeyDown={(event) => {
           if (event.key === "Escape" && !busy) {
@@ -85,10 +85,10 @@ export default function QuickClassTeacherModal({ item, onClose, onCreated }) {
       >
         <header className="flex items-start justify-between border-b border-slate-200 p-5">
           <div>
-            <span className="mb-2 inline-flex rounded-xl bg-blue-50 p-2 text-blue-700">
+            <span className="mb-2 inline-flex rounded-xl bg-brand-50 p-2 text-brand-700">
               <UserRoundPlus size={21} />
             </span>
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-semibold text-ink-900">
               Tạo giáo viên
             </h2>
             <p className="mt-1 text-sm text-slate-500">Cho lớp {item.name}</p>
@@ -113,7 +113,7 @@ export default function QuickClassTeacherModal({ item, onClose, onCreated }) {
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
             <input
               type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-red-600"
+              className="mt-0.5 h-4 w-4 accent-brand-500"
               {...register("assignToClass")}
             />
             <span>

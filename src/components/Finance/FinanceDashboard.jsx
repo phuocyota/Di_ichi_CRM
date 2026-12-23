@@ -47,7 +47,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
 
       <section className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
         <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Doanh thu theo ngày</h2>
+          <h2 className="text-lg font-black text-ink-900">Doanh thu theo ngày</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Theo dõi doanh thu trong 7 ngày gần nhất.</p>
           <div className="mt-5 h-80">
             <ResponsiveContainer width="100%" height="100%">
@@ -63,7 +63,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
         </div>
 
         <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Tỷ lệ phương thức thanh toán</h2>
+          <h2 className="text-lg font-black text-ink-900">Tỷ lệ phương thức thanh toán</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">QR, tiền mặt, chuyển khoản và thẻ.</p>
           <div className="mt-5 h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -91,7 +91,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
 
       <section className="grid gap-5 xl:grid-cols-3">
         <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Doanh thu theo khóa học</h2>
+          <h2 className="text-lg font-black text-ink-900">Doanh thu theo khóa học</h2>
           <div className="mt-5 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={byCourseData} margin={{ left: 0, right: 12, top: 8 }}>
@@ -106,7 +106,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
         </div>
 
         <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Doanh thu theo cơ sở</h2>
+          <h2 className="text-lg font-black text-ink-900">Doanh thu theo cơ sở</h2>
           <div className="mt-5 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={byBranchData} margin={{ left: 0, right: 12, top: 8 }}>
@@ -121,7 +121,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
         </div>
 
         <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-black text-slate-950">Công nợ theo trạng thái</h2>
+          <h2 className="text-lg font-black text-ink-900">Công nợ theo trạng thái</h2>
           <div className="mt-4 space-y-3">
             {debtStatusData.map((item) => (
               <div key={item.name} className="rounded-xl border border-gray-300 bg-slate-50 p-4">
@@ -141,10 +141,10 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
       <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-black text-slate-950">Giao dịch gần đây</h2>
+            <h2 className="text-lg font-black text-ink-900">Giao dịch gần đây</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">Các phiếu thu và khoản thanh toán mới nhất.</p>
           </div>
-          <button type="button" className="h-10 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-blue-700" onClick={() => onOpenModal('createReceipt')}>
+          <button type="button" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('createReceipt')}>
             Tạo phiếu thu
           </button>
         </div>
@@ -163,7 +163,7 @@ function FinanceDashboard({ statistics = [], reports = {}, transactions = [], on
             <tbody className="divide-y divide-gray-200">
               {(transactions || []).slice(0, 5).map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-3 font-bold text-blue-700">{item.code}</td>
+                  <td className="px-4 py-3 font-bold text-brand-700">{item.code}</td>
                   <td className="px-4 py-3 font-black text-slate-950">{item.student}</td>
                   <td className="px-4 py-3 font-semibold text-slate-600">{item.course}</td>
                   <td className="px-4 py-3 font-semibold text-slate-600">{formatCurrency(item.payable)}</td>

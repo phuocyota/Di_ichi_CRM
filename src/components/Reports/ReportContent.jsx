@@ -19,7 +19,7 @@ const formatCurrency = (value) => `${Math.round(value / 1000000)}M`
 function ChartPanel({ title, children }) {
   return (
     <div className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
-      <h3 className="text-base font-black text-slate-950">{title}</h3>
+      <h3 className="text-base font-black text-ink-900">{title}</h3>
       <div className="mt-4 h-72">{children}</div>
     </div>
   )
@@ -217,10 +217,10 @@ function ReportContent({ reportKey, report, rows, onOpenDetail }) {
       <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-black text-slate-950">Điểm nổi bật cần theo dõi</h2>
+            <h2 className="text-lg font-black text-ink-900">Điểm nổi bật cần theo dõi</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">Các dòng có xu hướng tăng/giảm rõ rệt so với kỳ trước.</p>
           </div>
-          <span className="inline-flex items-center gap-2 text-sm font-bold text-blue-700">
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-brand-700">
             <TrendingUp size={17} aria-hidden="true" />
             {rows.length} bản ghi sau lọc
           </span>
@@ -233,7 +233,7 @@ function ReportContent({ reportKey, report, rows, onOpenDetail }) {
                   <p className="text-sm font-black text-slate-950">{row.className || row.branch}</p>
                   <p className="mt-1 text-xs font-bold text-slate-500">{row.branch} · {row.status}</p>
                 </div>
-                <Eye size={17} className="text-blue-700" aria-hidden="true" />
+                <Eye size={17} className="text-brand-700" aria-hidden="true" />
               </div>
               <p className="mt-3 text-sm font-semibold text-slate-600">So với kỳ trước: <span className={Number(row.previous || 0) <= Number(row.conversion || row.progress || row.kpi || row.revenue || row.completionRate || 0) ? 'text-emerald-700' : 'text-red-700'}>{row.previous}</span></p>
             </button>

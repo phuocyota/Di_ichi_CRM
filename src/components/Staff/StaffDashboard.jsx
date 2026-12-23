@@ -39,7 +39,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
 
       <section className="grid gap-6 xl:grid-cols-2">
         <div className="ui-card">
-          <h2 className="text-lg font-semibold text-slate-950">Giáo viên theo bộ phận</h2>
+          <h2 className="text-lg font-semibold text-ink-900">Giáo viên theo bộ phận</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Phân bổ giáo viên theo bộ phận đào tạo.</p>
           <div className="mt-6 h-72">
             <ResponsiveContainer width="100%" height="100%">
@@ -55,7 +55,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
         </div>
 
         <div className="ui-card">
-          <h2 className="text-lg font-semibold text-slate-950">Giáo viên theo chuyên môn</h2>
+          <h2 className="text-lg font-semibold text-ink-900">Giáo viên theo chuyên môn</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Tỷ trọng chuyên môn của đội ngũ giáo viên.</p>
           <div className="mt-6 h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -83,7 +83,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
 
       <section className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
         <div className="ui-card">
-          <h2 className="text-lg font-semibold text-slate-950">KPI theo tháng</h2>
+          <h2 className="text-lg font-semibold text-ink-900">KPI theo tháng</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Điểm KPI trung bình đội ngũ trong 7 tháng gần nhất.</p>
           <div className="mt-6 h-72">
             <ResponsiveContainer width="100%" height="100%">
@@ -99,7 +99,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
         </div>
 
         <div className="ui-card">
-          <h2 className="text-lg font-semibold text-slate-950">Tỷ lệ hoàn thành KPI</h2>
+          <h2 className="text-lg font-semibold text-ink-900">Tỷ lệ hoàn thành KPI</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Nhóm giáo viên theo mức hoàn thành.</p>
           <div className="mt-4 space-y-3">
             {charts.kpiCompletion.map((item) => (
@@ -118,7 +118,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
       </section>
 
       <section className="ui-card">
-        <h2 className="text-lg font-semibold text-slate-950">Giáo viên cần theo dõi</h2>
+        <h2 className="text-lg font-semibold text-ink-900">Giáo viên cần theo dõi</h2>
         <p className="mt-1 text-sm font-medium text-slate-500">Các hồ sơ thử việc, tạm nghỉ hoặc đã nghỉ việc.</p>
         <div className="mt-4 overflow-x-auto rounded-xl border border-gray-300">
           <table className="min-w-[760px] w-full text-left text-sm">
@@ -134,7 +134,7 @@ function StaffDashboard({ statistics, charts, staffs }) {
             <tbody className="divide-y divide-gray-200">
               {staffs.filter((item) => item.statusValue !== 'active').map((item) => (
                 <tr key={item.id}>
-                  <td className="px-4 py-3 font-semibold text-blue-700">{item.code}</td>
+                  <td className="px-4 py-3 font-semibold text-brand-700">{item.code}</td>
                   <td className="px-4 py-3 font-semibold text-slate-950">{item.name}</td>
                   <td className="px-4 py-3 font-semibold text-slate-600">{item.position}</td>
                   <td className="px-4 py-3 font-semibold text-slate-600">{item.department}</td>

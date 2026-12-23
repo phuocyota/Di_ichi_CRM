@@ -12,7 +12,7 @@ function StudentOperationModal({ type, student, classes, onClose, onSubmit }) {
   const enrollment = enrollments.find((item) => item.id === enrollmentId)
   const targetClasses = classes.filter((item) => item.id !== enrollment?.classId && item.courseId === enrollment?.class?.courseId && ['active', 'upcoming'].includes(item.status?.toLowerCase()) && (!item.branchIds?.length || (item.branchIds.length === 1 && item.branchIds[0] === student?.branchId)))
   const titles = { import: 'Import học viên từ Excel', transfer: 'Chuyển lớp', reserve: 'Bảo lưu học viên', stop: 'Nghỉ học', extend: 'Gia hạn thời gian học' }
-  const fieldClass = 'mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500'
+  const fieldClass = 'mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-600'
   const submit = handleSubmit(async (values) => {
     setError('')
     try { await onSubmit(type, values, student) } catch (cause) { setError(cause.message) }
@@ -32,7 +32,7 @@ function StudentOperationModal({ type, student, classes, onClose, onSubmit }) {
           <label className="block text-sm font-semibold">Lý do<textarea rows={3} maxLength={2000} className={fieldClass} disabled={isSubmitting} {...register('reason', { required: 'Vui lòng nhập lý do', validate: (value) => Boolean(value.trim()) || 'Vui lòng nhập lý do' })} />{message('reason')}</label>
         </>}
         {error ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p> : null}
-        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={isSubmitting} onClick={onClose} className="rounded-lg border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={isSubmitting || ((type === 'transfer' || type === 'extend') && !enrollments.length)} className="rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white disabled:opacity-40">{isSubmitting ? 'Đang xử lý…' : isImport ? 'Tải lên' : 'Xác nhận'}</button></footer>
+        <footer className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={isSubmitting} onClick={onClose} className="rounded-lg border px-4 py-2.5 disabled:opacity-40">Hủy</button><button type="submit" disabled={isSubmitting || ((type === 'transfer' || type === 'extend') && !enrollments.length)} className="rounded-lg bg-brand-500 hover:bg-brand-600 px-4 py-2.5 font-semibold text-ink-900 disabled:opacity-40">{isSubmitting ? 'Đang xử lý…' : isImport ? 'Tải lên' : 'Xác nhận'}</button></footer>
       </form>
     </section>
   </div>

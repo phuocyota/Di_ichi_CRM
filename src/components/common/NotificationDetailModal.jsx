@@ -10,12 +10,12 @@ function NotificationDetailModal({ notification, onClose }) {
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-ink-900/45 px-4 py-6">
       <section
-        className="flex max-h-[min(42rem,calc(100dvh-2rem))] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-red-100 bg-white shadow-2xl"
+        className="flex max-h-[min(42rem,calc(100dvh-2rem))] w-full max-w-2xl flex-col overflow-hidden rounded-md border border-brand-200 bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label={`Chi tiết thông báo: ${notification.title}`}
       >
-        <div className="border-b border-red-100 bg-[linear-gradient(135deg,#fff7ed_0%,#ffffff_58%,#eff6ff_100%)] p-5">
+        <div className="border-b border-slate-200 bg-white p-5">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 gap-3">
               <span
@@ -27,7 +27,7 @@ function NotificationDetailModal({ notification, onClose }) {
                 <Icon size={20} aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-black uppercase text-red-700">Chi tiết thông báo</p>
+                <p className="text-xs font-black uppercase text-brand-700">Chi tiết thông báo</p>
                 <h2 className="mt-1 text-xl font-black leading-tight text-ink-900">
                   {notification.title}
                 </h2>
@@ -36,7 +36,7 @@ function NotificationDetailModal({ notification, onClose }) {
             </div>
             <button
               type="button"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-red-100 bg-white text-ink-600 shadow-sm transition hover:bg-red-50 hover:text-red-700"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-brand-200 bg-white text-ink-600 shadow-sm transition hover:bg-brand-50 hover:text-brand-700"
               aria-label="Đóng chi tiết thông báo"
               onClick={onClose}
             >
@@ -86,17 +86,17 @@ function NotificationDetailModal({ notification, onClose }) {
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-red-100 bg-white p-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-brand-200 bg-white p-4 sm:flex-row sm:justify-end">
           <button
             type="button"
-            className="inline-flex h-10 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-bold text-ink-700 transition hover:bg-slate-50"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-sm font-bold text-ink-700 transition hover:bg-brand-50"
             onClick={onClose}
           >
             Đóng
           </button>
           <button
             type="button"
-            className="inline-flex h-10 items-center justify-center rounded-md bg-blue-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm transition hover:bg-brand-600"
           >
             {notification.actionLabel}
           </button>

@@ -6,9 +6,9 @@ function MarketingSalesHeader({ activeTab, tabs, keyword, onKeywordChange, onTab
       <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
         <div>
           <nav className="text-sm font-semibold text-slate-500">
-            Admin Portal / <span className="text-blue-700">Marketing & Sale</span>
+            Admin Portal / <span className="text-brand-700">Marketing & Sale</span>
           </nav>
-          <h1 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">Marketing & Sale</h1>
+          <h1 className="mt-2 text-2xl font-black text-ink-900 sm:text-3xl">Marketing & Sale</h1>
           <p className="mt-2 max-w-3xl text-sm font-medium text-slate-500">
             Theo dõi nguồn lead, campaign và hiệu suất sale từ lead đến học thử, đăng ký và đóng học phí.
           </p>
@@ -32,7 +32,7 @@ function MarketingSalesHeader({ activeTab, tabs, keyword, onKeywordChange, onTab
             type="button"
             className={[
               'inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-bold transition',
-              activeTab === tab.key ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+              activeTab === tab.key ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
             ].join(' ')}
             onClick={() => onTabChange(tab.key)}
           >

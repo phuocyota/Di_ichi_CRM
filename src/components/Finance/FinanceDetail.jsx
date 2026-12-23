@@ -56,24 +56,24 @@ function FinanceDetail({ transaction, tabs = [], receipts = [], debts = [], prom
     <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-sm font-bold text-blue-700">{transaction.code}</p>
-          <h2 className="mt-1 text-xl font-black text-slate-950">{transaction.student}</h2>
+          <p className="text-sm font-bold text-brand-700">{transaction.code}</p>
+          <h2 className="mt-1 text-xl font-black text-ink-900">{transaction.student}</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">{transaction.course} / {transaction.className}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('collectTuition', transaction)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('collectTuition', transaction)}>
             <ReceiptText size={16} /> Thu học phí
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('applyVoucher', transaction)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('applyVoucher', transaction)}>
             <TicketPercent size={16} /> Voucher
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('printReceipt', transaction)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('printReceipt', transaction)}>
             <Printer size={16} /> In phiếu thu
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('emailReceipt', transaction)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('emailReceipt', transaction)}>
             <Mail size={16} /> Email biên lai
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" onClick={() => onOpenModal('notifyPayment', transaction)}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('notifyPayment', transaction)}>
             <Send size={16} /> Thông báo
           </button>
         </div>
@@ -81,7 +81,7 @@ function FinanceDetail({ transaction, tabs = [], receipts = [], debts = [], prom
 
       <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
         {tabs.map((tab) => (
-          <button key={tab} type="button" className={['shrink-0 rounded-xl px-4 py-2 text-sm font-bold transition', activeTab === tab ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'].join(' ')} onClick={() => setActiveTab(tab)}>
+          <button key={tab} type="button" className={['shrink-0 rounded-xl px-4 py-2 text-sm font-bold transition', activeTab === tab ? 'bg-brand-500 hover:bg-brand-600 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50'].join(' ')} onClick={() => setActiveTab(tab)}>
             {tab}
           </button>
         ))}

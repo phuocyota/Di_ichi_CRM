@@ -55,7 +55,7 @@ function ReportDetail({ report, rows, keyword, onKeywordChange, onOpenDetail }) 
       ...keys.map((key) => ({
         accessorKey: key,
         header: columnLabels[key] || key,
-        cell: ({ getValue }) => <span className={key === 'id' ? 'font-black text-blue-700' : ''}>{formatValue(getValue(), key)}</span>,
+        cell: ({ getValue }) => <span className={key === 'id' ? 'font-black text-brand-700' : ''}>{formatValue(getValue(), key)}</span>,
       })),
       {
         id: 'trend',
@@ -76,7 +76,7 @@ function ReportDetail({ report, rows, keyword, onKeywordChange, onOpenDetail }) 
         id: 'actions',
         header: 'Chi tiết',
         cell: ({ row }) => (
-          <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700" aria-label={`Xem ${row.original.id}`} onClick={() => onOpenDetail(row.original)}>
+          <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700 enabled:hover:bg-brand-100" aria-label={`Xem ${row.original.id}`} onClick={() => onOpenDetail(row.original)}>
             <Eye size={17} aria-hidden="true" />
           </button>
         ),
@@ -109,7 +109,7 @@ function ReportDetail({ report, rows, keyword, onKeywordChange, onOpenDetail }) 
     <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div>
-          <h2 className="text-lg font-black text-slate-950">Chi tiết {report.label.toLowerCase()}</h2>
+          <h2 className="text-lg font-black text-ink-900">Chi tiết {report.label.toLowerCase()}</h2>
           <p className="mt-1 text-sm font-medium text-slate-500">Bảng dữ liệu chi tiết có search, sort, pagination và so sánh với kỳ trước.</p>
         </div>
         <div className="flex h-11 items-center gap-2 rounded-xl border border-gray-300 bg-slate-50 px-3 xl:w-96">
@@ -168,10 +168,10 @@ function ReportDetail({ report, rows, keyword, onKeywordChange, onOpenDetail }) 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-semibold text-slate-500">Trang {table.getState().pagination.pageIndex + 1} / {Math.max(table.getPageCount(), 1)}</p>
         <div className="flex items-center gap-2">
-          <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-bold text-slate-600 disabled:opacity-50" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
+          <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 disabled:bg-brand-100 disabled:text-ink-900 enabled:hover:bg-brand-100" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
             <ChevronLeft size={16} aria-hidden="true" /> Trước
           </button>
-          <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-bold text-slate-600 disabled:opacity-50" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+          <button type="button" className="inline-flex h-9 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 disabled:bg-brand-100 disabled:text-ink-900 enabled:hover:bg-brand-100" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
             Sau <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>

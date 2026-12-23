@@ -9,17 +9,17 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
   const status = tuitionStatuses.find((item) => item.value === tuition.status)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6">
       <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-xl border border-gray-300 bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">
               {isHistory ? 'Lịch sử thanh toán' : 'Chi tiết học phí'}
             </p>
-            <h2 className="mt-1 text-xl font-black text-slate-950">{tuition.studentName} - {tuition.code}</h2>
+            <h2 className="mt-1 text-xl font-black text-ink-900">{tuition.studentName} - {tuition.code}</h2>
             <p className="mt-1 text-sm font-semibold text-slate-500">{tuition.courseName}</p>
           </div>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-slate-50" onClick={onClose}>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-brand-50" onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -34,7 +34,7 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
                   ['Đã thu', tuition.paid, 'text-emerald-700'],
                   ['Còn phải thu', tuition.remaining, 'text-red-700'],
                 ].map(([label, value, color]) => (
-                  <div key={label} className="rounded-xl border border-blue-100 bg-white p-4 shadow-sm">
+                  <div key={label} className="rounded-xl border border-brand-200 bg-white p-4 shadow-sm">
                     <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">{label}</p>
                     <p className={`mt-2 text-xl font-black ${color}`}>{formatCurrency(value)}</p>
                   </div>
@@ -42,10 +42,10 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
               </div>
 
               <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.1fr]">
-                <div className="rounded-xl border border-blue-100 bg-white p-4">
-                  <h3 className="text-base font-black text-slate-950">Thông tin khoản học phí</h3>
+                <div className="rounded-xl border border-brand-200 bg-white p-4">
+                  <h3 className="text-base font-black text-ink-900">Thông tin khoản học phí</h3>
                   <div className="mt-3 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
-                    <p>Mã học phí: <span className="font-black text-blue-700">{tuition.code}</span></p>
+                    <p>Mã học phí: <span className="font-black text-brand-700">{tuition.code}</span></p>
                     <p>Hạn thanh toán: <span className="font-black text-slate-950">{tuition.dueDate}</span></p>
                     <p>Học phí gốc: <span className="font-black text-slate-950">{formatCurrency(tuition.totalFee)}</span></p>
                     <p>Phải thu: <span className="font-black text-slate-950">{formatCurrency(tuition.payable)}</span></p>
@@ -61,13 +61,13 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-blue-100 bg-white p-4">
-                  <h3 className="text-base font-black text-slate-950">Thao tác nhanh</h3>
+                <div className="rounded-xl border border-brand-200 bg-white p-4">
+                  <h3 className="text-base font-black text-ink-900">Thao tác nhanh</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-black text-white hover:bg-blue-700" onClick={() => onCollectPayment(tuition)}>
+                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600" onClick={() => onCollectPayment(tuition)}>
                       <ReceiptText size={16} /> Thu tiền
                     </button>
-                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-black text-slate-700 hover:bg-slate-50" onClick={() => onPrintReceipt(payments[0])} disabled={!payments.length}>
+                    <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100" onClick={() => onPrintReceipt(payments[0])} disabled={!payments.length}>
                       <ReceiptText size={16} /> In phiếu gần nhất
                     </button>
                   </div>
@@ -81,12 +81,12 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
 
           <div className={isHistory ? '' : 'mt-5'}>
             <div className="mb-3 flex items-center gap-2">
-              <History size={18} className="text-blue-600" aria-hidden="true" />
-              <h3 className="text-base font-black text-slate-950">Lịch sử thanh toán</h3>
+              <History size={18} className="text-brand-700" aria-hidden="true" />
+              <h3 className="text-base font-black text-ink-900">Lịch sử thanh toán</h3>
             </div>
-            <div className="overflow-x-auto rounded-xl border border-blue-100 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-brand-200 bg-white">
               <table className="w-full min-w-[1040px] text-left text-sm">
-                <thead className="bg-blue-600 text-xs font-black uppercase text-white">
+                <thead className="bg-brand-50 text-xs font-black uppercase text-ink-900">
                   <tr>
                     <th className="px-6 py-4">Số phiếu</th>
                     <th className="px-4 py-4">Số tiền</th>
@@ -100,8 +100,8 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {payments.length ? payments.map((payment) => (
-                    <tr key={payment.id} className="hover:bg-blue-50/50">
-                      <td className="px-6 py-4 font-black text-blue-700">{payment.receiptNo}</td>
+                    <tr key={payment.id} className="hover:bg-brand-50/50">
+                      <td className="px-6 py-4 font-black text-brand-700">{payment.receiptNo}</td>
                       <td className="px-4 py-4 font-black text-slate-950">{formatCurrency(payment.amount)}</td>
                       <td className="px-4 py-4 font-semibold text-slate-700">{payment.methodName}</td>
                       <td className="px-4 py-4 font-semibold text-slate-700">{payment.paidAt}</td>
@@ -109,7 +109,7 @@ function FinanceTuitionDetailModal({ modal, tuition, payments, tuitionStatuses, 
                       <td className="px-4 py-4 font-semibold text-slate-700">{payment.transactionCode || '-'}</td>
                       <td className="px-4 py-4 font-semibold text-slate-700">{payment.proofName || '-'}</td>
                       <td className="px-6 py-4 text-right">
-                        <button type="button" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-black text-slate-700 hover:bg-slate-50" onClick={() => onPrintReceipt(payment)}>
+                        <button type="button" className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-xs font-black text-brand-700 hover:bg-brand-100" onClick={() => onPrintReceipt(payment)}>
                           In phiếu
                         </button>
                       </td>

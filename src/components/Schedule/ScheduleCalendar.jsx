@@ -49,7 +49,8 @@ function ScheduleCalendar({
       title: event.className,
       start: event.start,
       end: event.end,
-      backgroundColor: status.color,
+      backgroundColor: `color-mix(in srgb, ${status.color} 10%, white)`,
+      textColor: 'var(--ui-ink)',
       borderColor: status.color,
       extendedProps: event
     }
@@ -106,8 +107,8 @@ function ScheduleCalendar({
   }
 
   return (
-    <section className="schedule-calendar min-w-0 rounded-xl border border-gray-300 bg-white p-3 shadow-sm">
-      <div className="mb-3 flex flex-col gap-3 rounded-xl border border-gray-300 bg-slate-50 p-2">
+    <section className="schedule-calendar min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-enterprise">
+      <div className="mb-3 flex flex-col gap-3 rounded-xl bg-slate-50 p-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex rounded-xl border border-gray-300 bg-white p-1 shadow-sm">
             {[
@@ -121,10 +122,10 @@ function ScheduleCalendar({
                   key={tab.key}
                   type="button"
                   className={[
-                    'inline-flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition',
+                    'inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold transition',
                     activeTab === tab.key
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'text-slate-600 hover:bg-brand-50'
                   ].join(' ')}
                   onClick={() => setActiveTab(tab.key)}
                 >
@@ -138,7 +139,7 @@ function ScheduleCalendar({
           {activeTab === 'table' ? (
             <button
               type="button"
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+              className="ui-button"
               onClick={() => onOpenModal('create', null)}
             >
               <Plus size={17} aria-hidden="true" />
@@ -169,7 +170,7 @@ function ScheduleCalendar({
         ) : null}
       </div>
 
-      <div hidden={activeTab !== 'calendar'}>
+      <div className="overflow-x-auto" hidden={activeTab !== 'calendar'}>
         <FullCalendar
           ref={calendarRef}
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}

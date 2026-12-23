@@ -78,7 +78,7 @@ function StaffTable({
         accessorKey: 'avatar',
         header: 'Ảnh đại diện',
         cell: ({ row }) => (
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-ink-900">
             {row.original.avatar}
           </span>
         )
@@ -151,7 +151,7 @@ function StaffTable({
           <div className="flex items-center justify-end gap-2">
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-blue-700 shadow-sm"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white text-brand-700 shadow-sm"
               title="Xem chi tiết"
               aria-label={`Xem ${row.original.name}`}
               onClick={() => onSelectStaff(row.original)}
@@ -160,7 +160,7 @@ function StaffTable({
             </button>
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700 transition hover:bg-amber-100"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700 transition hover:bg-brand-100"
               title="Cập nhật giáo viên"
               aria-label={`Sửa ${row.original.name}`}
               onClick={() => onOpenModal('edit', row.original)}
@@ -211,7 +211,7 @@ function StaffTable({
       <div className="mb-5 flex flex-col gap-4">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-slate-950">
+            <h2 className="text-lg font-semibold text-ink-900">
               Danh sách giáo viên
             </h2>
             <p className="mt-1 text-sm font-medium text-slate-500">

@@ -19,8 +19,8 @@ const programs = [
   { name: 'Tin học ICDL', icon: Monitor, color: 'bg-sky-50 text-sky-700' },
 ]
 const grades = [...Array.from({ length: 9 }, (_, index) => `Lớp ${index + 1}`), 'Khác']
-const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 font-bold text-white shadow-md shadow-blue-100 transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60'
-const control = 'mt-1.5 block min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 aria-invalid:border-red-500'
+const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 font-bold text-ink-900 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60'
+const control = 'mt-1.5 block min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base font-normal text-ink-900 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/45 aria-invalid:border-red-500'
 const maxLength = (value) => ({ value, message: `Vui lòng nhập tối đa ${value} ký tự.` })
 const trim = (value) => value.trim()
 
@@ -96,7 +96,7 @@ function RegistrationForm() {
 
   const today = dayjs().format('YYYY-MM-DD')
   return (
-    <section id="phieu-dang-ky" ref={section} className="mx-auto max-w-3xl scroll-mt-5 rounded-3xl border border-blue-100 bg-white p-5 shadow-xl shadow-blue-950/5 sm:p-10">
+    <section id="phieu-dang-ky" ref={section} className="mx-auto max-w-3xl scroll-mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-enterprise sm:p-10">
       {received ? (
         <div role="status" className="space-y-5 py-8 text-center">
           <CircleCheck className="mx-auto text-emerald-600" size={52} />
@@ -160,8 +160,8 @@ function RegistrationForm() {
               <legend className="mb-2 text-sm font-semibold">Chương trình quan tâm</legend>
               <div className="grid gap-2 sm:grid-cols-3">
                 {programs.map(({ name }) => (
-                  <label key={name} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm has-checked:border-blue-500 has-checked:bg-blue-50">
-                    <input type="checkbox" value={name} className="size-4 accent-blue-700" {...register('programs')} />
+                  <label key={name} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm has-checked:border-brand-200 has-checked:bg-brand-50">
+                    <input type="checkbox" value={name} className="size-4 accent-brand-500" {...register('programs')} />
                     {name}
                   </label>
                 ))}
@@ -187,14 +187,14 @@ export default function PublicRegistrationPage() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-950">
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-sky-100 via-white to-blue-50">
+    <main className="min-h-screen bg-slate-50 text-ink-900">
+      <section className="relative isolate overflow-hidden bg-muted">
         <img src={background} alt="" className="absolute inset-y-0 left-0 -z-10 hidden h-full w-1/2 object-cover object-left [mask-image:linear-gradient(to_right,black_70%,transparent)] lg:block" />
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-10 lg:py-16">
           <div className="mx-auto max-w-xl lg:mr-0 lg:w-1/2">
             <BrandLogo compact />
             <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-              Đăng ký học cùng <span className="whitespace-nowrap text-blue-700">DI-ICHI</span>
+              Đăng ký học cùng <span className="whitespace-nowrap text-brand-700">DI-ICHI</span>
             </h1>
             <p className="my-5 max-w-md leading-7 text-slate-600">
               Phụ huynh chọn cơ sở và chương trình quan tâm để DI-ICHI tư vấn lớp học phù hợp với con.
@@ -218,7 +218,7 @@ export default function PublicRegistrationPage() {
         </section>
         <RegistrationForm />
       </div>
-      <footer className="py-8 text-center text-sm font-semibold text-blue-700">
+      <footer className="py-8 text-center text-sm font-semibold text-brand-700">
         <a className="hover:underline" href="https://di-ichi.edu.vn">di-ichi.edu.vn</a>
       </footer>
     </main>

@@ -279,7 +279,7 @@ export default function FinancePage() {
         </>
       )}
       {selected && (
-        <section className="space-y-4 rounded-2xl border border-blue-100 bg-white p-5">
+        <section className="space-y-4 rounded-2xl border border-brand-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <h2 className="font-bold">
               Lịch sử thanh toán · {selected.name} · {selected.code}

@@ -60,7 +60,7 @@ export default function StudentProfilePicker({ students, selectedStudent, onSele
               aria-pressed={selected}
               onClick={() => onSelect(student)}
               className={`grid w-full grid-cols-2 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm sm:grid-cols-[2fr_1fr_1.5fr_9rem] ${
-                selected ? 'bg-blue-50 text-blue-800' : 'text-slate-700 hover:bg-slate-50'
+                selected ? 'bg-brand-50 text-brand-700' : 'text-slate-700 hover:bg-slate-50'
               }`}
             >
               <span className="font-semibold">{student.name}</span>

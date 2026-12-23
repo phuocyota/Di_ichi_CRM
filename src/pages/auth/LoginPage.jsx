@@ -32,18 +32,18 @@ function LoginPage() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-md border border-red-100 bg-white/92 p-8 shadow-[0_24px_70px_rgba(15,23,42,0.2)] backdrop-blur-md">
+    <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-enterprise sm:p-8">
       <div className="mb-8">
         <BrandLogo compact />
-        <h1 className="mt-5 text-3xl font-black text-slate-950">Đăng nhập</h1>
-        <p className="mt-2 text-sm font-semibold text-slate-600">Truy cập không gian quản trị Di-Ichi.</p>
+        <h1 className="mt-5 text-3xl font-bold text-ink-900">Đăng nhập</h1>
+        <p className="mt-2 text-sm text-slate-600">Truy cập không gian quản trị Di-Ichi.</p>
       </div>
 
       <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
         <label className="block">
-          <span className="text-sm font-bold text-slate-800">Email</span>
-          <span className="mt-2 flex h-12 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 shadow-sm transition focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100">
-            <Mail size={18} className="text-brand-600" aria-hidden="true" />
+          <span className="text-sm font-semibold text-slate-800">Email</span>
+          <span className="mt-2 flex h-12 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/45">
+            <Mail size={18} className="text-slate-500" aria-hidden="true" />
             <input
               className="w-full font-medium text-slate-900 outline-none"
               type="email"
@@ -55,9 +55,9 @@ function LoginPage() {
         </label>
 
         <label className="block">
-          <span className="text-sm font-bold text-slate-800">Mật khẩu</span>
-          <span className="mt-2 flex h-12 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 shadow-sm transition focus-within:border-blue-400 focus-within:ring-4 focus-within:ring-blue-100">
-            <LockKeyhole size={18} className="text-brand-600" aria-hidden="true" />
+          <span className="text-sm font-semibold text-slate-800">Mật khẩu</span>
+          <span className="mt-2 flex h-12 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 transition focus-within:border-brand-600 focus-within:ring-4 focus-within:ring-brand-600/45">
+            <LockKeyhole size={18} className="text-slate-500" aria-hidden="true" />
             <input
               className="w-full font-medium text-slate-900 outline-none"
               type={showPassword ? 'text' : 'password'}
@@ -66,7 +66,7 @@ function LoginPage() {
             />
             <button
               type="button"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded text-slate-500 transition hover:bg-slate-100 hover:text-brand-700"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded text-slate-500 transition hover:bg-brand-50 hover:text-brand-700"
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
               onClick={() => setShowPassword((current) => !current)}
             >
@@ -85,7 +85,7 @@ function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="h-12 w-full rounded-md bg-[linear-gradient(135deg,#1d4ed8_0%,#2563eb_52%,#ef4444_100%)] text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:brightness-105 disabled:cursor-wait disabled:opacity-70"
+          className="h-12 w-full rounded-xl bg-brand-500 text-sm font-semibold text-ink-900 transition hover:bg-brand-600 disabled:cursor-wait disabled:opacity-70"
         >
           {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
         </button>

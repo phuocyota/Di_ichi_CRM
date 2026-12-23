@@ -125,29 +125,29 @@ function StudentReport({ report, onRefresh }) {
     <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Báo cáo học viên</p>
-          <h2 className="mt-2 text-xl font-black text-slate-950">Chi tiết báo cáo học viên</h2>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Báo cáo học viên</p>
+          <h2 className="mt-2 text-xl font-black text-ink-900">Chi tiết báo cáo học viên</h2>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 text-sm font-black text-slate-700 hover:bg-slate-50" onClick={refresh}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100" onClick={refresh}>
             <RefreshCcw size={16} aria-hidden="true" /> Làm mới
           </button>
-          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-black text-white hover:bg-blue-700" onClick={exportExcel}>
+          <button type="button" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600" onClick={exportExcel}>
             <Download size={16} aria-hidden="true" /> Xuất Excel
           </button>
         </div>
       </div>
 
-      <div className="mt-5 rounded-xl border border-blue-200/70 bg-gradient-to-br from-sky-50 via-white to-violet-50 p-4 shadow-sm shadow-blue-100/60">
+      <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <p className="text-sm font-black text-slate-950">Bộ lọc</p>
         <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           <label className="block">
             <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Từ ngày</span>
-            <input type="date" className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={filters.fromDate} onChange={(event) => updateFilter('fromDate', event.target.value)} />
+            <input type="date" className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={filters.fromDate} onChange={(event) => updateFilter('fromDate', event.target.value)} />
           </label>
           <label className="block">
             <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Đến ngày</span>
-            <input type="date" className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={filters.toDate} onChange={(event) => updateFilter('toDate', event.target.value)} />
+            <input type="date" className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={filters.toDate} onChange={(event) => updateFilter('toDate', event.target.value)} />
           </label>
           <SelectFilter label="Cơ sở" value={filters.branch} options={options.branches} onChange={(value) => updateFilter('branch', value)} />
           <SelectFilter label="Khóa học" value={filters.courseId} options={options.courses} onChange={(value) => updateFilter('courseId', value)} />
@@ -169,9 +169,9 @@ function StudentReport({ report, onRefresh }) {
         </div>
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-xl border border-blue-100">
+      <div className="mt-5 overflow-x-auto rounded-xl border border-brand-200">
         <table className="w-full min-w-[1500px] text-left text-sm">
-          <thead className="bg-blue-600 text-xs font-black uppercase text-white">
+          <thead className="bg-brand-50 text-xs font-black uppercase text-ink-900">
             <tr>
               <th className="px-4 py-4">STT</th>
               <th className="px-4 py-4">Mã HV</th>
@@ -190,9 +190,9 @@ function StudentReport({ report, onRefresh }) {
           </thead>
           <tbody className="divide-y divide-slate-200">
             {filteredRows.map((row, index) => (
-              <tr key={row.id} className="hover:bg-blue-50/50">
+              <tr key={row.id} className="hover:bg-brand-50/50">
                 <td className="px-4 py-4 font-bold text-slate-700">{index + 1}</td>
-                <td className="px-4 py-4 font-black text-blue-700">{row.studentCode}</td>
+                <td className="px-4 py-4 font-black text-brand-700">{row.studentCode}</td>
                 <td className="px-4 py-4 font-black text-slate-950">{row.studentName}</td>
                 <td className="px-4 py-4 font-semibold text-slate-700">{row.branch}</td>
                 <td className="px-4 py-4 font-semibold text-slate-700">{row.course}</td>
@@ -231,7 +231,7 @@ function SelectFilter({ label, value, options, onChange }) {
   return (
     <label className="block">
       <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">{label}</span>
-      <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={value} onChange={(event) => onChange(event.target.value)}>
+      <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={value} onChange={(event) => onChange(event.target.value)}>
         <option value="">Tất cả</option>
         {options.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
       </select>

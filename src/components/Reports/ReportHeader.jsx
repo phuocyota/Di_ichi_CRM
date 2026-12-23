@@ -8,9 +8,9 @@ function ReportHeader({ activeTab, tabs, keyword, filters, onTabChange, onKeywor
       <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
         <div>
           <nav className="text-sm font-semibold text-slate-500">
-            Admin Portal / <span className="text-blue-700">Báo cáo & Thống kê</span>
+            Admin Portal / <span className="text-brand-700">Báo cáo & Thống kê</span>
           </nav>
-          <h1 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">Báo cáo & Thống kê</h1>
+          <h1 className="mt-2 text-2xl font-black text-ink-900 sm:text-3xl">Báo cáo & Thống kê</h1>
           <p className="mt-2 max-w-3xl text-sm font-medium text-slate-500">
             Bảng điều hành dành cho Ban giám đốc: theo dõi tuyển sinh, học viên, giáo viên, tài chính và lớp học theo thời gian thực.
           </p>
@@ -35,30 +35,30 @@ function ReportHeader({ activeTab, tabs, keyword, filters, onTabChange, onKeywor
                 onChange={(event) => onKeywordChange(event.target.value)}
               />
             </div>
-            <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white shadow-sm hover:bg-blue-700" onClick={() => onOpenModal('filter')}>
+            <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 shadow-sm hover:bg-brand-600" onClick={() => onOpenModal('filter')}>
               <Filter size={18} aria-hidden="true" />
               Bộ lọc
             </button>
           </div>
 
           <div className="grid gap-2 sm:grid-cols-5">
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:text-emerald-700" onClick={() => onOpenModal('export')}>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('export')}>
               <FileSpreadsheet size={17} aria-hidden="true" />
               Xuất
             </button>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:text-red-700" onClick={onExportPdf}>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onExportPdf}>
               <FileDown size={17} aria-hidden="true" />
               PDF
             </button>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:text-blue-700" onClick={onPrint}>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onPrint}>
               <Printer size={17} aria-hidden="true" />
               In
             </button>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:text-cyan-700" onClick={() => onOpenModal('share')}>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => onOpenModal('share')}>
               <Share2 size={17} aria-hidden="true" />
               Chia sẻ
             </button>
-            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 shadow-sm hover:text-indigo-700" onClick={onRefresh}>
+            <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onRefresh}>
               <RefreshCw size={17} aria-hidden="true" />
               Làm mới
             </button>
@@ -73,7 +73,7 @@ function ReportHeader({ activeTab, tabs, keyword, filters, onTabChange, onKeywor
             type="button"
             className={[
               'inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition',
-              activeTab === tab.key ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+              activeTab === tab.key ? 'bg-brand-500 text-ink-900 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-brand-50',
             ].join(' ')}
             onClick={() => onTabChange(tab.key)}
           >

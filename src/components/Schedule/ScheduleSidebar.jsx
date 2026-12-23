@@ -37,7 +37,7 @@ function ScheduleSidebar({
         <button
           key={item.id}
           type="button"
-          className="w-full rounded-xl border border-gray-200 bg-white p-3 text-left shadow-sm hover:border-blue-300 hover:bg-blue-50"
+          className="w-full rounded-xl border border-gray-200 bg-white p-3 text-left shadow-sm hover:border-brand-200 hover:bg-brand-50"
           onClick={() => onSelectEvent(item)}
         >
           <p className="truncate text-sm font-semibold text-slate-900">{item.className}</p>
@@ -64,7 +64,7 @@ function ScheduleSidebar({
           </p>
           <p className="mt-1 text-xs font-semibold text-slate-500">Lọc theo cơ sở, lớp, giáo viên và thời gian.</p>
         </div>
-        <button type="button" className="rounded-xl border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50" onClick={onClearFilters}>
+        <button type="button" className="ui-button ui-button-small" onClick={onClearFilters}>
           Xóa lọc
         </button>
       </div>
@@ -81,15 +81,15 @@ function ScheduleSidebar({
 
       <div className="space-y-4">
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <CalendarCheck2 size={16} className="text-blue-600" aria-hidden="true" />
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-900">
+            <CalendarCheck2 size={16} className="text-brand-700" aria-hidden="true" />
             Lớp học hôm nay
           </h3>
           {renderScheduleList(todaySchedules, 'Không có lớp học hôm nay.')}
         </section>
 
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-900">
             <Clock3 size={16} className="text-amber-600" aria-hidden="true" />
             Lớp sắp diễn ra
           </h3>
@@ -97,7 +97,7 @@ function ScheduleSidebar({
         </section>
 
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-900">
             <AlertTriangle size={16} className="text-red-600" aria-hidden="true" />
             Lịch học bị trùng
           </h3>
@@ -105,7 +105,7 @@ function ScheduleSidebar({
         </section>
 
         <section>
-          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink-900">
             <UserRoundX size={16} className="text-violet-600" aria-hidden="true" />
             Giáo viên nghỉ
           </h3>

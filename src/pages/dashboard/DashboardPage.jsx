@@ -20,7 +20,7 @@ const formatDate = (value) =>
 function UnavailablePanel({ title, children }) {
   return (
     <section className="ui-card">
-      <h2 className="text-lg font-bold text-ink-900">{title}</h2>
+      <h2 className="text-lg font-semibold text-ink-900">{title}</h2>
       <EmptyState compact title="Chưa có dữ liệu" description={children} />
     </section>
   )
@@ -30,12 +30,12 @@ function LeadList({ leads, page, onPageChange }) {
   const pageCount = Math.max(1, Math.ceil(leads.total / leads.size))
   return (
     <section className="ui-card">
-      <h2 className="mb-4 text-lg font-bold text-ink-900">
+      <h2 className="mb-4 text-lg font-semibold text-ink-900">
         Danh sách ứng viên tiềm năng
       </h2>
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-blue-50 text-ink-700">
+        <table className="w-full min-w-[680px] text-left text-sm">
+          <thead className="bg-slate-50 text-ink-700">
             <tr>
               {[
                 'Ứng viên',

@@ -3,7 +3,7 @@ import { Plus, X } from 'lucide-react'
 import dayjs from 'dayjs'
 import {parseSchedulePattern,generatePatternUntil} from '../../services/schedulePattern.js'
 
-const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-400'
+const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600'
 
 function formatCurrencyInput(value) {
   return String(value || '').replace(/[^\d]/g, '')
@@ -133,8 +133,8 @@ function CourseModal({
       <form ref={formRef} role="dialog" aria-modal="true" aria-label={titleMap[modal.mode]} className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl" onSubmit={handleSubmit}>
         <div className="sticky top-0 z-10 flex items-start justify-between border-b border-slate-200 bg-white px-6 py-5">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Quản lý khóa học</p>
-            <h3 className="mt-2 text-xl font-black text-slate-950">{titleMap[modal.mode]}</h3>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Quản lý khóa học</p>
+            <h3 className="mt-2 text-xl font-black text-ink-900">{titleMap[modal.mode]}</h3>
           </div>
           <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-600" onClick={onClose}>
             <X size={18} />
@@ -225,8 +225,8 @@ function CourseModal({
               {modal.mode === 'create' ? <section className="md:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
                 <label className="block"><span className="text-xs font-black uppercase text-slate-500">Lịch học hằng tuần</span><input name="schedulePattern" className={inputClass} placeholder="T2-T4 14:00-16:00" value={values.schedulePattern || ''} disabled={saving} aria-invalid={Boolean(patternError)} onChange={event=>{updateValue('schedulePattern',event.target.value);setValidationError('')}}/></label>
                 <p className="mt-2 text-xs text-slate-500">T2-T4 là thứ Hai và thứ Tư. Thêm khung giờ bằng dấu chấm phẩy, ví dụ: T6 09:00-11:00. Có thể để trống và bổ sung sau.</p>
-                <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-red-600" checked={Boolean(values.repeatUntilEnd)} disabled={saving} onChange={event=>{updateValue('repeatUntilEnd',event.target.checked);setValidationError('')}}/><span><span className="block text-sm font-semibold text-slate-700">Lặp lại toàn khóa</span><span className="mt-1 block text-xs text-slate-500">Lặp đúng thứ và giờ đã nhập từ ngày khai giảng đến hết ngày kết thúc. Số buổi được tính tự động.</span></span></label>
-                {patternError ? <p className="mt-2 text-xs text-red-600" role="status">{patternError}</p> : weeklyPreview.length>0 ? <div className="mt-3 flex flex-wrap gap-2" aria-label="Xem trước lịch tuần">{weeklyPreview.map(slot=><span key={`${slot.weekday}-${slot.startTime}`} className="rounded-lg border border-blue-100 bg-white px-3 py-2 text-xs font-semibold text-slate-700">{slot.weekday===0?'Chủ nhật':`Thứ ${slot.weekday+1}`} · {slot.startTime}–{slot.endTime}</span>)}</div> : null}
+                <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-brand-500" checked={Boolean(values.repeatUntilEnd)} disabled={saving} onChange={event=>{updateValue('repeatUntilEnd',event.target.checked);setValidationError('')}}/><span><span className="block text-sm font-semibold text-slate-700">Lặp lại toàn khóa</span><span className="mt-1 block text-xs text-slate-500">Lặp đúng thứ và giờ đã nhập từ ngày khai giảng đến hết ngày kết thúc. Số buổi được tính tự động.</span></span></label>
+                {patternError ? <p className="mt-2 text-xs text-red-600" role="status">{patternError}</p> : weeklyPreview.length>0 ? <div className="mt-3 flex flex-wrap gap-2" aria-label="Xem trước lịch tuần">{weeklyPreview.map(slot=><span key={`${slot.weekday}-${slot.startTime}`} className="rounded-lg border border-brand-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">{slot.weekday===0?'Chủ nhật':`Thứ ${slot.weekday+1}`} · {slot.startTime}–{slot.endTime}</span>)}</div> : null}
                 {values.repeatUntilEnd && coursePreview.length>0 ? <section className="mt-3 rounded-xl border border-emerald-100 bg-emerald-50/70 p-3" aria-label="Lịch toàn khóa"><h4 className="text-sm font-semibold text-emerald-900">Dự kiến {coursePreview.length} buổi học</h4><p className="mt-1 text-xs text-emerald-800">Buổi đầu {dayjs(coursePreview[0].date).format('DD/MM/YYYY')} · Buổi cuối {dayjs(coursePreview.at(-1).date).format('DD/MM/YYYY')}</p><ol className="mt-2 grid gap-1 text-xs text-slate-600 sm:grid-cols-2">{coursePreview.slice(0,6).map((session,index)=><li key={session.startAt}>{index+1}. {session.weekday===0?'CN':`T${session.weekday+1}`} · {dayjs(session.date).format('DD/MM/YYYY')} · {session.startTime}–{session.endTime}</li>)}</ol>{coursePreview.length>6?<p className="mt-2 text-xs text-emerald-800">Và {coursePreview.length-6} buổi tiếp theo, không vượt ngày kết thúc.</p>:null}<p className="mt-2 text-xs text-slate-500">“Tạo lịch dự kiến” chỉ lưu kế hoạch cùng lớp, có thể chuyển sang lịch thực tế sau. “Tạo lịch thực tế” tạo ngay các buổi dạy chính thức với giáo viên đã chọn.</p></section> : null}
               </section> : <label>
                 <span className="text-xs font-black uppercase text-slate-500">Lịch học</span>
@@ -274,20 +274,20 @@ function CourseModal({
         <div className="flex justify-end gap-3 border-t border-slate-200 px-6 py-4">
           {isReadonly && isClass ? <div className="mr-auto flex flex-wrap gap-2">
             {onAddStudents ? <button type="button" className="ui-button ui-button-primary" disabled={saving} onClick={() => onAddStudents(modal.item)}><Plus size={16} /> Thêm học viên</button> : null}
-            {modal.item?.plannedSchedule?.sessions?.length>0&&onConvert?<button type="button" className="ui-button ui-button-primary" onClick={()=>onConvert(modal.item)}>Chuyển sang lịch học thực tế</button>:null}
+            {modal.item?.plannedSchedule?.sessions?.length>0&&onConvert?<button type="button" className="ui-button" onClick={()=>onConvert(modal.item)}>Chuyển sang lịch học thực tế</button>:null}
           </div> : null}
-          <button type="button" className="h-10 rounded-xl border border-gray-300 px-4 text-sm font-black text-slate-600" onClick={onClose}>
+          <button type="button" className="h-10 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={onClose}>
             {isReadonly ? 'Đóng' : 'Hủy'}
           </button>
           {isClass && modal.mode === 'create' ? <>
-            <button disabled={saving} type="submit" name="scheduleMode" value="planned" className="h-10 rounded-xl border border-blue-600 px-4 text-sm font-black text-blue-700 hover:bg-blue-50">
+            <button disabled={saving} type="submit" name="scheduleMode" value="planned" className="h-10 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-black text-brand-700 hover:bg-brand-100">
               {saving ? 'Đang lưu...' : 'Tạo lịch dự kiến'}
             </button>
-            <button disabled={saving} type="submit" name="scheduleMode" value="actual" className="h-10 rounded-xl bg-blue-600 px-4 text-sm font-black text-white hover:bg-blue-700">
+            <button disabled={saving} type="submit" name="scheduleMode" value="actual" className="h-10 rounded-xl bg-brand-500 px-4 text-sm font-black text-ink-900 hover:bg-brand-600">
               {saving ? 'Đang lưu...' : 'Tạo lịch thực tế'}
             </button>
           </> : !isReadonly ? (
-            <button disabled={saving} type="submit" className={`h-10 rounded-xl px-4 text-sm font-black text-white ${isDelete ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
+            <button disabled={saving} type="submit" className={`h-10 rounded-xl px-4 text-sm font-black ${isDelete ? 'text-white bg-red-600 hover:bg-red-700' : 'text-ink-900 bg-brand-500 hover:bg-brand-600'}`}>
               {saving ? 'Đang lưu...' : isDelete ? 'Xóa' : 'Lưu'}
             </button>
           ) : null}

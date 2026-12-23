@@ -122,7 +122,14 @@ try {
   await render(ui.FilterBar, { children: React.createElement('label', null, 'Trạng thái', React.createElement('select', { value: '', onChange() {} }, React.createElement('option', { value: '' }, 'Tất cả'))) })
   assert.ok(!host.querySelector('.ui-filter-chips'))
   const css = readFileSync('src/styles/design-system.css', 'utf8')
-  const tokens = Object.fromEntries([...css.matchAll(/(--ui-[a-z-]+):[ ]*(#[a-f0-9]{6});/g)].map(m => [m[1], m[2]]))
+  const theme = readFileSync('src/styles/theme.css', 'utf8')
+  const colors = Object.fromEntries(
+    [...theme.matchAll(/(--color-[\w-]+):\s*(#[a-f0-9]{6});/g)].map(m => [m[1], m[2]])
+  )
+  const tokens = Object.fromEntries(
+    [...css.matchAll(/(--ui-[a-z-]+):\s*(?:(#[a-f0-9]{6})|var\((--color-[\w-]+)\));/g)]
+      .map(m => [m[1], m[2] ?? colors[m[3]]])
+  )
   const luminance = hex => {
     const rgb = hex.slice(1).match(/../g).map(n => parseInt(n,16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
     return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722
@@ -134,8 +141,11 @@ try {
     assert.ok(ratio >= 4.5, tone + ' text/pastel contrast: ' + ratio)
     contrasts[tone] = Number(ratio.toFixed(2))
   }
-  const primaryContrast = 1.05 / (luminance(tokens['--ui-primary']) + 0.05)
-  assert.ok(primaryContrast >= 4.5, 'White primary button text contrast')
+  for (const state of ['primary', 'primary-hover']) {
+    const ratio = (luminance(tokens['--ui-' + state]) + 0.05) / (luminance(tokens['--ui-ink']) + 0.05)
+    assert.ok(ratio >= 4.5, state + ' navy button text contrast: ' + ratio)
+    contrasts[state + '-button'] = Number(ratio.toFixed(2))
+  }
   console.log('PASS: controlled filter chips/clear, empty filters, KPI zero/purple, text contrast >= 4.5:1', contrasts)
   const Table = await moduleDefault('/src/components/Students/StudentTable.jsx')
   const students = Array.from({ length: 12 }, (_, i) => ({

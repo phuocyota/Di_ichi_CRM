@@ -5,7 +5,7 @@ import { Plus } from 'lucide-react'
 import EmployeeDirectoryCreate from './EmployeeDirectoryCreate.jsx'
 
 const fieldClass =
-  'mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-slate-100'
+  'mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-600 disabled:bg-slate-100'
 export default function EmployeeModal({
   employeesOnly = false,
   modal,
@@ -72,7 +72,7 @@ export default function EmployeeModal({
   const select = (key, label, options, required = false, disabled = false, createResource = null) => (
     <div className="block text-sm font-semibold">
       <div className="flex min-h-6 items-center justify-between gap-2"><label htmlFor={`employee-${key}`}>{label}{required && ' *'}</label>
-      {createResource && !detail && <button type="button" disabled={busy} className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-300 text-blue-600 hover:bg-blue-50 disabled:opacity-50" aria-label={`Thêm ${label.toLowerCase()}`} title={`Thêm ${label.toLowerCase()}`} onClick={() => setCreatingDirectory(createResource)}><Plus size={15} aria-hidden="true" /></button>}</div>
+      {createResource && !detail && <button type="button" disabled={busy} className="inline-flex h-6 w-6 items-center justify-center rounded border border-slate-300 text-brand-700 hover:bg-brand-50 disabled:opacity-50" aria-label={`Thêm ${label.toLowerCase()}`} title={`Thêm ${label.toLowerCase()}`} onClick={() => setCreatingDirectory(createResource)}><Plus size={15} aria-hidden="true" /></button>}</div>
       <select
         id={`employee-${key}`}
         className={fieldClass}
@@ -215,7 +215,7 @@ export default function EmployeeModal({
       >
         <header className="flex items-start justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase text-blue-600">
+            <p className="text-xs font-semibold uppercase text-brand-700">
               {detail
                 ? 'Chi tiết nhân viên'
                 : roleOnly
@@ -407,7 +407,7 @@ export default function EmployeeModal({
               <button
                 type="submit"
                 disabled={busy}
-                className="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white disabled:opacity-50"
+                className="rounded-xl bg-brand-500 hover:bg-brand-600 px-4 py-2 font-semibold text-ink-900 disabled:opacity-50"
               >
                 {busy ? 'Đang lưu…' : 'Lưu'}
               </button>

@@ -155,7 +155,7 @@ export default function NotificationPopover() {
                 <button
                   disabled={busy || !unread}
                   onClick={() => mark()}
-                  className="inline-flex items-center gap-1 rounded-lg bg-blue-50 p-2 text-xs font-bold text-blue-700 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg bg-brand-50 p-2 text-xs font-bold text-brand-700 disabled:opacity-40"
                 >
                   <CheckCheck size={16} />
                   Đọc tất cả
@@ -173,7 +173,7 @@ export default function NotificationPopover() {
                 <button
                   key={v}
                   onClick={() => setFilter(v)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filter === v ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600"}`}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${filter === v ? "bg-brand-500 text-ink-900" : "bg-slate-100 text-slate-600"}`}
                 >
                   {l}
                 </button>
@@ -253,7 +253,7 @@ export default function NotificationPopover() {
                   <div className="mt-2 flex gap-3">
                     {!r.readAt && (
                       <button
-                        className="text-xs font-semibold text-blue-600"
+                        className="text-xs font-semibold text-brand-700"
                         disabled={busy}
                         onClick={() => mark(r.id)}
                       >
@@ -263,7 +263,7 @@ export default function NotificationPopover() {
                     {r.targetPath?.startsWith("/") &&
                       !r.targetPath.startsWith("//") && (
                         <Link
-                          className="text-xs font-semibold text-blue-600"
+                          className="text-xs font-semibold text-brand-700"
                           to={r.targetPath}
                           onClick={() => {
                             setOpen(false);

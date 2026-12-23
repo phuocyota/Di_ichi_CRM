@@ -30,20 +30,20 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 420, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-            className="relative flex h-full w-full max-w-xl flex-col overflow-hidden border-l border-gray-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+            className="relative flex h-full w-full max-w-xl flex-col overflow-hidden border-l border-gray-300 bg-white shadow-2xl dark:border-slate-700 dark:bg-ink-900"
           >
             <header className="border-b border-gray-300 p-6 dark:border-slate-700">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-blue-700 dark:text-blue-300">Chi tiết lịch học</p>
-                  <h2 className="mt-1 truncate text-2xl font-semibold text-slate-950 dark:text-white">{event.className}</h2>
+                  <p className="text-sm font-semibold text-brand-700 dark:text-brand-500">Chi tiết lịch học</p>
+                  <h2 className="mt-1 truncate text-2xl font-semibold text-ink-900 dark:text-white">{event.className}</h2>
                   <p className="mt-1 text-sm font-semibold text-slate-500 dark:text-slate-400">
                     {dayjs(event.start).format('DD/MM/YYYY HH:mm')} - {dayjs(event.end).format('HH:mm')}
                   </p>
                 </div>
                 <button
                   type="button"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 text-slate-600 hover:bg-brand-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                   aria-label="Đóng"
                   onClick={onClose}
                 >
@@ -52,11 +52,11 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
               </div>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 text-sm font-semibold text-white" onClick={() => onOpenModal('edit', event)}>
+                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-sm font-semibold text-ink-900" onClick={() => onOpenModal('edit', event)}>
                   <Pencil size={16} aria-hidden="true" />
                   Chỉnh sửa
                 </button>
-                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 px-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-100" onClick={() => onOpenModal('duplicate', event)}>
+                <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 enabled:hover:bg-brand-100" onClick={() => onOpenModal('duplicate', event)}>
                   <Copy size={16} aria-hidden="true" />
                   Sao chép
                 </button>
@@ -69,7 +69,7 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
 
             <div className="flex-1 space-y-4 overflow-y-auto p-6">
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Thông tin lớp</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Thông tin lớp</h3>
                 <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
                   {[
                     ['Mã lớp', event.classCode],
@@ -103,13 +103,13 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
 
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Danh sách học viên</h3>
+                  <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Danh sách học viên</h3>
                   <span className="text-xs font-semibold text-slate-500">{event.students.length} học viên</span>
                 </div>
                 <div className="mt-3 space-y-2">
                   {event.students.map((student) => (
                     <div key={student.id} className="flex items-center gap-3 rounded-xl border border-gray-200 p-3 dark:border-slate-700">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-ink-900">
                         {student.avatar}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -126,8 +126,8 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
 
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Điểm danh</h3>
-                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-semibold text-white" onClick={() => onOpenModal('attendance', event)}>
+                  <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Điểm danh</h3>
+                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-3 text-xs font-semibold text-ink-900" onClick={() => onOpenModal('attendance', event)}>
                     <UserCheck size={15} aria-hidden="true" />
                     Bắt đầu điểm danh
                   </button>
@@ -150,8 +150,8 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
 
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Homework</h3>
-                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl border border-gray-300 px-3 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-100" onClick={() => onOpenModal('homework', event)}>
+                  <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Homework</h3>
+                  <button type="button" className="inline-flex h-9 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-xs font-semibold text-brand-700 enabled:hover:bg-brand-100" onClick={() => onOpenModal('homework', event)}>
                     <BookOpenCheck size={15} aria-hidden="true" />
                     Giao Homework
                   </button>
@@ -169,7 +169,7 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
               </section>
 
               <section className="rounded-xl border border-gray-300 p-4 shadow-sm dark:border-slate-700">
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-900 dark:text-white">Ghi chú</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-900 dark:text-white">Ghi chú</h3>
                 <div className="mt-3 space-y-3 text-sm">
                   <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
                     <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white"><NotebookPen size={16} /> Nội dung buổi học</p>
@@ -184,13 +184,13 @@ function ScheduleEventDetail({ event, statuses, onClose, onOpenModal }) {
             </div>
 
             <footer className="grid gap-2 border-t border-gray-300 p-4 sm:grid-cols-3 dark:border-slate-700">
-              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 px-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-100" onClick={() => onOpenModal('changeTeacher', event)}>
+              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 enabled:hover:bg-brand-100" onClick={() => onOpenModal('changeTeacher', event)}>
                 <GraduationCap size={16} /> Đổi GV
               </button>
-              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 px-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-100" onClick={() => onOpenModal('changeRoom', event)}>
+              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 enabled:hover:bg-brand-100" onClick={() => onOpenModal('changeRoom', event)}>
                 <DoorOpen size={16} /> Đổi phòng
               </button>
-              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-300 px-3 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-100" onClick={() => onOpenModal('notify', event)}>
+              <button type="button" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 text-sm font-semibold text-brand-700 enabled:hover:bg-brand-100" onClick={() => onOpenModal('notify', event)}>
                 <Bell size={16} /> Thông báo
               </button>
             </footer>

@@ -129,7 +129,7 @@ export default function MainLayout() {
         type="button"
         onClick={logout}
         title="Đăng xuất"
-        className={`flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 hover:bg-red-50 hover:text-red-700 ${collapsed && !mobile ? 'justify-center' : ''}`}
+        className={`flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 hover:bg-brand-50 hover:text-brand-700 ${collapsed && !mobile ? 'justify-center' : ''}`}
       >
         <LogOut size={18} />
         <span className={collapsed && !mobile ? 'sr-only' : ''}>Đăng xuất</span>
@@ -188,12 +188,12 @@ export default function MainLayout() {
         </div>
       )}
       <div className={collapsed ? 'lg:pl-[76px]' : 'lg:pl-60'}>
-        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               ref={mobileTrigger}
               type="button"
-              className="ui-button ui-icon-button lg:hidden"
+              className="ui-button ui-icon-button lg:!hidden"
               aria-label="Mở menu"
               onClick={() => setIsMobileNavOpen(true)}
             >
@@ -201,7 +201,7 @@ export default function MainLayout() {
             </button>
             <button
               type="button"
-              className="ui-button ui-icon-button hidden lg:inline-flex"
+              className="ui-button ui-icon-button max-lg:!hidden"
               aria-label={
                 collapsed
                   ? 'Mở rộng thanh điều hướng'
@@ -241,7 +241,7 @@ export default function MainLayout() {
           <div className="flex shrink-0 items-center gap-3">
             <NotificationPopover />
             <div className="hidden min-w-0 items-center gap-3 border-l border-slate-200 pl-4 sm:flex">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-xs font-semibold text-red-700">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-ink-900">
                 {initials}
               </span>
               <div className="max-w-40">

@@ -15,7 +15,7 @@ import { actionLabels } from '../../services/systemSettingsApi.js'
 const button = 'ui-button'
 const primaryButton = 'ui-button ui-button-primary'
 const input =
-  'mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-500'
+  'mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand-600'
 export default function PermissionsPanel({
   rows,
   permissions,
@@ -77,7 +77,7 @@ export default function PermissionsPanel({
       <div className="ui-card">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase text-blue-600">
+            <p className="text-xs font-semibold uppercase text-brand-700">
               Cài đặt hệ thống
             </p>
             <h2 className="mt-2 text-xl font-semibold">Phân quyền</h2>
@@ -116,9 +116,9 @@ export default function PermissionsPanel({
             <option value="custom">Vai trò tùy chỉnh</option>
           </select>
         </label>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-blue-100">
+        <div className="mt-6 overflow-x-auto rounded-xl border border-brand-200">
           <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="bg-blue-600 text-xs uppercase text-white">
+            <thead className="bg-brand-50 text-xs uppercase text-ink-900">
               <tr>
                 {[
                   'Vai trò',
@@ -141,13 +141,13 @@ export default function PermissionsPanel({
                     key={row.id}
                     className={
                       row.id === selected?.id
-                        ? 'bg-blue-50'
-                        : 'hover:bg-blue-50/50'
+                        ? 'bg-brand-50'
+                        : 'hover:bg-brand-50/50'
                     }
                   >
                     <td className="px-4 py-4">
                       <button
-                        className="font-semibold text-blue-700"
+                        className="font-semibold text-brand-700"
                         onClick={() => setSelectedId(row.id)}
                       >
                         {row.name}
@@ -326,7 +326,7 @@ function Icon({ label, children, disabled, onClick }) {
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700 disabled:opacity-40"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700 disabled:bg-brand-100 disabled:text-ink-900 enabled:hover:bg-brand-100"
     >
       {children}
     </button>

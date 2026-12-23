@@ -257,7 +257,7 @@ export function WorkspaceTable({
                       {key === columns[0][0] && onSelect ? (
                         <button
                           type="button"
-                          className="font-semibold text-blue-700 hover:underline"
+                          className="font-semibold text-brand-700 hover:underline"
                           onClick={() => onSelect(row)}
                         >
                           {render ? render(row) : (row[key] ?? '—')}

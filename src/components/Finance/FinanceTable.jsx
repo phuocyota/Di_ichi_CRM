@@ -24,19 +24,19 @@ function Pagination({ page, totalPages, totalItems, start, end, onPageChange }) 
       <div className="flex items-center gap-2">
         <button
           type="button"
-          className="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-bold text-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 disabled:cursor-not-allowed disabled:bg-brand-100 disabled:text-ink-900 enabled:hover:bg-brand-100"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
         >
           <ChevronLeft size={16} aria-hidden="true" />
           Trước
         </button>
-        <span className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700">
+        <span className="rounded-lg bg-brand-50 px-3 py-2 text-sm font-bold text-brand-700">
           {page}/{totalPages}
         </span>
         <button
           type="button"
-          className="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-bold text-slate-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-bold text-brand-700 disabled:cursor-not-allowed disabled:bg-brand-100 disabled:text-ink-900 enabled:hover:bg-brand-100"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
         >
@@ -59,7 +59,7 @@ function TuitionStats({ stats }) {
   return (
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
       {cards.map((card) => (
-        <div key={card.label} className="rounded-xl border border-blue-100 bg-white p-4 shadow-sm">
+        <div key={card.label} className="rounded-xl border border-brand-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-black uppercase tracking-[0.14em] text-slate-500">{card.label}</p>
           <p className={`mt-2 text-xl font-black ${card.color}`}>{formatCurrency(card.value)}</p>
         </div>
@@ -131,7 +131,7 @@ function FinanceTable({
   const receiptPage = getPagedData(receiptRows, 'receiptHistory')
   const tuitionPage = getPagedData(items, 'tuition')
   const debtFilters = (
-    <div className="mb-4 grid gap-3 rounded-xl border border-blue-200/70 bg-gradient-to-br from-sky-50 via-white to-violet-50 p-4 shadow-sm shadow-blue-100/60 md:grid-cols-2">
+    <div className="mb-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2">
       <label className="block">
         <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Tìm học viên</span>
         <div className="mt-2 flex h-11 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3">
@@ -147,7 +147,7 @@ function FinanceTable({
       <label className="block">
         <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Trạng thái</span>
         <select
-          className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+          className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45"
           value={debtStatusFilter}
           onChange={(event) => setDebtStatusFilter(event.target.value)}
         >
@@ -162,8 +162,8 @@ function FinanceTable({
     return (
       <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
         <div className="mb-4">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Lịch sử thu tiền</p>
-          <h2 className="mt-2 text-lg font-black text-slate-950">Lịch sử phiếu thu học phí</h2>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Lịch sử thu tiền</p>
+          <h2 className="mt-2 text-lg font-black text-ink-900">Lịch sử phiếu thu học phí</h2>
         </div>
         <label className="mb-4 block max-w-md">
           <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Tìm học viên</span>
@@ -180,9 +180,9 @@ function FinanceTable({
             />
           </div>
         </label>
-        <div className="overflow-x-auto rounded-xl border border-blue-100">
+        <div className="overflow-x-auto rounded-xl border border-brand-200">
           <table className="w-full min-w-[1080px] text-left text-sm">
-            <thead className="bg-blue-600 text-xs font-black uppercase text-white">
+            <thead className="bg-brand-50 text-xs font-black uppercase text-ink-900">
               <tr>
                 <th className="px-6 py-4">Số phiếu</th>
                 <th className="px-4 py-4">Học viên</th>
@@ -196,8 +196,8 @@ function FinanceTable({
             </thead>
             <tbody className="divide-y divide-slate-200">
               {receiptPage.rows.map((item) => (
-                <tr key={item.id} className="hover:bg-blue-50/50">
-                  <td className="px-6 py-4 font-black text-blue-700">{item.receiptNo}</td>
+                <tr key={item.id} className="hover:bg-brand-50/50">
+                  <td className="px-6 py-4 font-black text-brand-700">{item.receiptNo}</td>
                   <td className="px-4 py-4 font-bold text-slate-900">{item.studentName}</td>
                   <td className="px-4 py-4 font-black text-slate-900">{formatCurrency(item.amount)}</td>
                   <td className="px-4 py-4 font-semibold text-slate-700">{item.methodName}</td>
@@ -207,7 +207,7 @@ function FinanceTable({
                   <td className="px-6 py-4">
                     <div className="flex justify-end gap-2">
                       <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700" onClick={() => onPrintReceipt(item)} title="In phiếu thu"><Printer size={17} /></button>
-                      <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700" onClick={() => onExportInvoice(item)} title="Xuất hóa đơn"><FileText size={17} /></button>
+                      <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 text-brand-700 enabled:hover:bg-brand-100" onClick={() => onExportInvoice(item)} title="Xuất hóa đơn"><FileText size={17} /></button>
                       <button type="button" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-700" onClick={() => onCancelPayment(item)} title="Hủy phiếu thu"><RotateCcw size={17} /></button>
                     </div>
                   </td>
@@ -237,13 +237,13 @@ function FinanceTable({
     return (
       <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
         <div className="mb-4">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Công nợ</p>
-          <h2 className="mt-2 text-lg font-black text-slate-950">Học viên còn nợ học phí</h2>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Công nợ</p>
+          <h2 className="mt-2 text-lg font-black text-ink-900">Học viên còn nợ học phí</h2>
         </div>
         {debtFilters}
-        <div className="overflow-x-auto rounded-xl border border-blue-100">
+        <div className="overflow-x-auto rounded-xl border border-brand-200">
           <table className="w-full min-w-[1120px] text-left text-sm">
-            <thead className="bg-blue-600 text-xs font-black uppercase text-white">
+            <thead className="bg-brand-50 text-xs font-black uppercase text-ink-900">
               <tr>
                 <th className="px-6 py-4">Học viên</th>
                 <th className="px-4 py-4">Khóa học</th>
@@ -257,7 +257,7 @@ function FinanceTable({
             </thead>
             <tbody className="divide-y divide-slate-200">
               {debtRows.map((item) => (
-                <tr key={item.id} className="hover:bg-blue-50/50">
+                <tr key={item.id} className="hover:bg-brand-50/50">
                   <td className="px-6 py-4 font-black text-slate-900">{item.studentName}</td>
                   <td className="px-4 py-4 font-semibold text-slate-700">{item.courseName}</td>
                   <td className="px-4 py-4 font-semibold text-slate-700">{formatCurrency(item.totalFee)}</td>
@@ -267,10 +267,10 @@ function FinanceTable({
                   <td className="px-4 py-4"><Badge value={item.status} statuses={debtStatuses} /></td>
                   <td className="px-6 py-4">
                     <div className="flex justify-end gap-2">
-                      <button type="button" className="inline-flex h-9 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 text-sm font-black text-emerald-700" onClick={() => onCollectPayment(item)}>
+                      <button type="button" className="inline-flex h-9 items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={() => onCollectPayment(item)}>
                         <ReceiptText size={16} /> Thu bổ sung
                       </button>
-                      <button type="button" className="inline-flex h-9 items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 text-sm font-black text-amber-700" onClick={() => onRemindDebt(item)}>
+                      <button type="button" className="inline-flex h-9 items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-3 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={() => onRemindDebt(item)}>
                         <Bell size={16} /> Nhắc đóng
                       </button>
                     </div>
@@ -292,45 +292,45 @@ function FinanceTable({
   return (
     <section className="rounded-xl border border-gray-300 bg-white p-5 shadow-sm">
       <div className="mb-4">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">Học phí</p>
-        <h2 className="mt-2 text-lg font-black text-slate-950">Khoản học phí phải thu của học viên</h2>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Học phí</p>
+        <h2 className="mt-2 text-lg font-black text-ink-900">Khoản học phí phải thu của học viên</h2>
       </div>
 
       <TuitionStats stats={tuitionStats} />
 
-      <div className="mt-4 grid gap-3 rounded-xl border border-blue-200/70 bg-gradient-to-br from-sky-50 via-white to-violet-50 p-4 shadow-sm shadow-blue-100/60 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2 xl:grid-cols-4">
         <label className="block">
           <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Trạng thái</span>
-          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={tuitionFilters.status} onChange={(event) => onTuitionFilterChange('status', event.target.value)}>
+          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={tuitionFilters.status} onChange={(event) => onTuitionFilterChange('status', event.target.value)}>
             <option value="">Tất cả trạng thái</option>
             {tuitionStatuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
           </select>
         </label>
         <label className="block">
           <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Khóa học</span>
-          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={tuitionFilters.courseId} onChange={(event) => onTuitionFilterChange('courseId', event.target.value)}>
+          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={tuitionFilters.courseId} onChange={(event) => onTuitionFilterChange('courseId', event.target.value)}>
             <option value="">Tất cả khóa học</option>
             {courseOptions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </label>
         <label className="block">
           <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Lớp học</span>
-          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={tuitionFilters.classId} onChange={(event) => onTuitionFilterChange('classId', event.target.value)}>
+          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={tuitionFilters.classId} onChange={(event) => onTuitionFilterChange('classId', event.target.value)}>
             <option value="">Tất cả lớp học</option>
             {classOptions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </label>
         <label className="block">
           <span className="text-xs font-black uppercase tracking-[0.14em] text-slate-600">Thời gian</span>
-          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100" value={tuitionFilters.time} onChange={(event) => onTuitionFilterChange('time', event.target.value)}>
+          <select className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45" value={tuitionFilters.time} onChange={(event) => onTuitionFilterChange('time', event.target.value)}>
             {timeFilters.map((item) => <option key={item.value || 'all'} value={item.value}>{item.label}</option>)}
           </select>
         </label>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-blue-100">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-brand-200">
         <table className="w-full min-w-[1480px] text-left text-sm">
-          <thead className="bg-blue-600 text-xs font-black uppercase text-white">
+          <thead className="bg-brand-50 text-xs font-black uppercase text-ink-900">
             <tr>
               <th className="px-6 py-4">Mã HP</th>
               <th className="px-4 py-4">Học viên</th>
@@ -347,8 +347,8 @@ function FinanceTable({
           </thead>
           <tbody className="divide-y divide-slate-200">
             {tuitionPage.rows.map((item) => (
-              <tr key={item.id} className="hover:bg-blue-50/50">
-                <td className="px-6 py-4 font-black text-blue-700">{item.code}</td>
+              <tr key={item.id} className="hover:bg-brand-50/50">
+                <td className="px-6 py-4 font-black text-brand-700">{item.code}</td>
                 <td className="px-4 py-4 font-bold text-slate-900">{item.studentName}</td>
                 <td className="px-4 py-4 font-semibold text-slate-700">{item.courseName}</td>
                 <td className="px-4 py-4 font-semibold text-slate-700">{item.className}</td>
@@ -367,16 +367,16 @@ function FinanceTable({
                       <MoreVertical size={16} /> Menu
                     </summary>
                     <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-xl border border-gray-200 bg-white py-2 text-left shadow-xl">
-                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50" onClick={() => onShowTuitionDetail(item)}>
+                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-brand-50" onClick={() => onShowTuitionDetail(item)}>
                         <Eye size={16} /> Chi tiết
                       </button>
-                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50" onClick={() => onCollectPayment(item)}>
+                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-brand-50" onClick={() => onCollectPayment(item)}>
                         <ReceiptText size={16} /> Thu tiền
                       </button>
-                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50" onClick={() => onPrintTuitionReceipt(item)}>
+                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-brand-50" onClick={() => onPrintTuitionReceipt(item)}>
                         <Printer size={16} /> In phiếu thu
                       </button>
-                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-blue-50" onClick={() => onShowPaymentHistory(item)}>
+                      <button type="button" className="flex w-full items-center gap-2 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-brand-50" onClick={() => onShowPaymentHistory(item)}>
                         <History size={16} /> Lịch sử thanh toán
                       </button>
                     </div>

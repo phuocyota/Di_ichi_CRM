@@ -127,10 +127,10 @@ function EmployeesPanel({
     <section className="ui-card">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
             {sectionLabel}
           </p>
-          <h2 className="mt-2 text-xl font-semibold text-slate-950">
+          <h2 className="mt-2 text-xl font-semibold text-ink-900">
             Nhân viên
           </h2>
           <p className="mt-1 text-sm font-medium text-slate-500">
@@ -147,14 +147,14 @@ function EmployeesPanel({
           </button>
           <button
             type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-gray-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-100"
             onClick={refresh}
           >
             <RefreshCcw size={16} aria-hidden="true" /> Làm mới
           </button>
           <button
             type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-100"
             onClick={exportExcel}
           >
             <Download size={16} aria-hidden="true" /> Xuất Excel
@@ -162,7 +162,7 @@ function EmployeesPanel({
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl border border-blue-200/70 bg-gradient-to-br from-sky-50 via-white to-violet-50 p-4 shadow-sm shadow-blue-100/60">
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <p className="text-sm font-semibold text-slate-950">Bộ lọc</p>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           <SelectFilter
@@ -186,9 +186,9 @@ function EmployeesPanel({
         </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-xl border border-blue-100">
+      <div className="mt-6 overflow-x-auto rounded-xl border border-brand-200">
         <table className="w-full min-w-[1380px] text-left text-sm">
-          <thead className="bg-blue-600 text-xs font-semibold uppercase text-white">
+          <thead className="bg-brand-50 text-xs font-semibold uppercase text-ink-900">
             <tr>
               <th className="px-4 py-4">STT</th>
               <th className="px-4 py-4">Mã NV</th>
@@ -214,11 +214,11 @@ function EmployeesPanel({
               </tr>
             )}
             {pagedRows.map((row, index) => (
-              <tr key={row.id} className="hover:bg-blue-50/50">
+              <tr key={row.id} className="hover:bg-brand-50/50">
                 <td className="px-4 py-4 font-semibold text-slate-700">
                   {(safePage - 1) * pageSize + index + 1}
                 </td>
-                <td className="px-4 py-4 font-semibold text-blue-700">
+                <td className="px-4 py-4 font-semibold text-brand-700">
                   {row.code}
                 </td>
                 <td className="px-4 py-4 font-semibold text-slate-950">
@@ -334,7 +334,7 @@ function SelectFilter({ label, value, options, onChange }) {
         {label}
       </span>
       <select
-        className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        className="mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45"
         value={value}
         onChange={(event) => onChange(event.target.value)}
       >

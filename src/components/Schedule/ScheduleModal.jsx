@@ -100,8 +100,8 @@ function ScheduleModal({
 
   if (!isOpen) return null
 
-  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
-  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
+  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
   const labelClass = 'text-sm font-semibold text-slate-700'
   const required = (message) => ({ required: message })
   const renderError = (field) => errors[field] ? <p className="mt-1 text-xs font-semibold text-red-600">{errors[field].message}</p> : null
@@ -202,7 +202,7 @@ function ScheduleModal({
         {untilEnd ? <label className="block"><span className={labelClass}>Ngày kết thúc</span><input type="date" className={inputClass} {...register('untilDate',required('Chọn ngày kết thúc'))}/>{renderError('untilDate')}</label> : <label className="block"><span className={labelClass}>Số buổi toàn khóa</span><input type="number" min="1" max="104" step="1" className={inputClass} {...register('totalSessions',{required:'Nhập số buổi toàn khóa',validate:value=>Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=104||'Nhập số nguyên từ 1 đến 104'})}/>{renderError('totalSessions')}</label>}
         <label className="block md:col-span-2"><span className={labelClass}>Lịch học trong tuần</span><input className={inputClass} placeholder="T2-T4 14:00-16:00" {...register('schedulePattern',{required:'Nhập lịch học trong tuần',validate:value=>{try{const sessions=untilEnd?generatePatternUntil(value,watch('date'),watch('untilDate')):generatePatternSessions(value,watch('date'),watch('totalSessions'));if(sessions.length>104)throw new Error(sessionLimitMessage);return true}catch(error){return error.message}}})}/><span className="mt-2 block text-xs text-slate-500">T2-T4 nghĩa là học thứ Hai và thứ Tư, không gồm thứ Ba. Thêm khung giờ khác bằng dấu chấm phẩy, ví dụ: T6 09:00-11:00. Dùng CN cho Chủ nhật.</span>{renderError('schedulePattern')}</label>
         {previewError && !errors.schedulePattern ? <p role="status" className="md:col-span-2 text-sm text-amber-700">{previewError}</p> : null}
-        {preview.length>0 ? <section className="md:col-span-2 rounded-xl border border-blue-100 bg-blue-50/60 p-4" aria-label="Xem trước lịch học"><h3 className="text-sm font-semibold text-slate-800">Sẽ tạo {preview.length} buổi học</h3><p className="mt-1 text-xs text-slate-500">Từ {dayjs(preview[0].date).format('DD/MM/YYYY')} đến {dayjs(preview.at(-1).date).format('DD/MM/YYYY')} · Giờ Việt Nam</p><ol className="mt-3 grid gap-2 sm:grid-cols-2">{preview.slice(0,6).map((session,index)=><li key={session.startAt} className="rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm text-slate-700"><span className="mr-2 text-slate-400">{index+1}.</span>{session.weekday===0?'CN':`T${session.weekday+1}`} · {dayjs(session.date).format('DD/MM/YYYY')} · {session.startTime}–{session.endTime}</li>)}</ol>{preview.length>6?<p className="mt-2 text-xs text-slate-500">Và {preview.length-6} buổi tiếp theo theo lịch đã nhập.</p>:null}</section> : null}
+        {preview.length>0 ? <section className="md:col-span-2 rounded-xl border border-brand-200 bg-brand-50/60 p-4" aria-label="Xem trước lịch học"><h3 className="text-sm font-semibold text-slate-800">Sẽ tạo {preview.length} buổi học</h3><p className="mt-1 text-xs text-slate-500">Từ {dayjs(preview[0].date).format('DD/MM/YYYY')} đến {dayjs(preview.at(-1).date).format('DD/MM/YYYY')} · Giờ Việt Nam</p><ol className="mt-3 grid gap-2 sm:grid-cols-2">{preview.slice(0,6).map((session,index)=><li key={session.startAt} className="rounded-lg border border-brand-200 bg-white px-3 py-2 text-sm text-slate-700"><span className="mr-2 text-slate-400">{index+1}.</span>{session.weekday===0?'CN':`T${session.weekday+1}`} · {dayjs(session.date).format('DD/MM/YYYY')} · {session.startTime}–{session.endTime}</li>)}</ol>{preview.length>6?<p className="mt-2 text-xs text-slate-500">Và {preview.length-6} buổi tiếp theo theo lịch đã nhập.</p>:null}</section> : null}
       </> : renderTimeFields()}
     </div>
   )
@@ -325,7 +325,7 @@ function ScheduleModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-[1px]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6">
         <motion.div
           initial={{ y: 24, opacity: 0, scale: 0.98 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -335,12 +335,12 @@ function ScheduleModal({
         >
           <div className="flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
             <div>
-              <h2 className="text-lg font-semibold text-slate-950">{config.title}</h2>
+              <h2 className="text-lg font-semibold text-ink-900">{config.title}</h2>
               <p className="mt-1 text-sm font-medium text-slate-500">
                 {event?.className || 'Nhập thông tin lịch học theo biểu mẫu.'}
               </p>
             </div>
-            <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-slate-50" aria-label="Đóng modal" onClick={onClose}>
+            <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-brand-50" aria-label="Đóng modal" onClick={onClose}>
               <X size={18} aria-hidden="true" />
             </button>
           </div>
@@ -356,10 +356,10 @@ function ScheduleModal({
             ) : null}
 
             <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-              <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-100" onClick={onClose}>
+              <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>
                 Hủy
               </button>
-              <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold text-white ${config.intent === 'danger' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
+              <button type="submit" className={`h-11 rounded-xl px-4 text-sm font-semibold ${config.intent === 'danger' ? 'text-white bg-red-600 hover:bg-red-700' : 'text-ink-900 bg-brand-500 hover:bg-brand-600'}`}>
                 {config.submitText}
               </button>
             </div>

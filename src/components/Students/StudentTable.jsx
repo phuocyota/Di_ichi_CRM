@@ -504,7 +504,7 @@ export default function StudentTable({
               <tr
                 key={row.id}
                 data-state={row.getIsSelected() ? 'selected' : undefined}
-                className={row.getIsSelected() ? 'bg-red-50/40' : ''}
+                className={row.getIsSelected() ? 'bg-brand-100' : ''}
               >
                 {row.getVisibleCells().map((cell) => (
                   <td

@@ -24,8 +24,8 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
 
   if (!isOpen) return null
 
-  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
-  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
+  const textareaClass = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
   const labelClass = 'text-sm font-black text-slate-700'
   const renderError = (field) => errors[field] ? <p className="mt-1 text-xs font-bold text-red-600">{errors[field].message}</p> : null
 
@@ -85,8 +85,8 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
       </div>
 
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-        <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-100" onClick={() => reset({ period: 'month', fromDate: '', toDate: '', branch: '', course: '', className: '', teacher: '', staff: '', status: '' })}>Đặt lại</button>
-        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">
+        <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={() => reset({ period: 'month', fromDate: '', toDate: '', branch: '', course: '', className: '', teacher: '', staff: '', status: '' })}>Đặt lại</button>
+        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">
           <SlidersHorizontal size={18} aria-hidden="true" />
           Áp dụng lọc
         </button>
@@ -96,9 +96,9 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
 
   const renderDetail = () => (
     <div className="space-y-5">
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-        <p className="text-sm font-bold text-blue-700">{report?.label || 'Dashboard báo cáo'}</p>
-        <h3 className="mt-1 text-xl font-black text-slate-950">{selectedRow?.className || selectedRow?.branch || selectedRow?.id}</h3>
+      <div className="rounded-xl border border-brand-200 bg-brand-50 p-4">
+        <p className="text-sm font-bold text-brand-700">{report?.label || 'Dashboard báo cáo'}</p>
+        <h3 className="mt-1 text-xl font-black text-ink-900">{selectedRow?.className || selectedRow?.branch || selectedRow?.id}</h3>
         <p className="mt-2 text-sm font-semibold text-slate-600">So sánh nhanh với kỳ trước và trạng thái hiện tại của bản ghi được chọn.</p>
       </div>
 
@@ -112,8 +112,8 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
       </div>
 
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-        <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-100" onClick={onClose}>Đóng</button>
-        <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700" onClick={onPrint}>
+        <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Đóng</button>
+        <button type="button" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600" onClick={onPrint}>
           <Printer size={18} aria-hidden="true" />
           In chi tiết
         </button>
@@ -127,15 +127,15 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
         Chọn định dạng xuất báo cáo theo bộ lọc hiện tại. File sẽ được tạo trực tiếp từ dữ liệu mẫu trong hệ thống.
       </div>
       <div className="grid gap-3 md:grid-cols-3">
-        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 text-sm font-black text-emerald-700" onClick={onExportExcel}>
+        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={onExportExcel}>
           <FileSpreadsheet size={24} aria-hidden="true" />
           Export Excel
         </button>
-        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 text-sm font-black text-red-700" onClick={onExportPdf}>
+        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={onExportPdf}>
           <FileDown size={24} aria-hidden="true" />
           Export PDF
         </button>
-        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 text-sm font-black text-blue-700" onClick={onPrint}>
+        <button type="button" className="inline-flex h-24 flex-col items-center justify-center gap-2 rounded-xl border border-brand-200 bg-brand-50 text-sm font-black text-brand-700 enabled:hover:bg-brand-100" onClick={onPrint}>
           <Printer size={24} aria-hidden="true" />
           In báo cáo
         </button>
@@ -163,8 +163,8 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
         <textarea rows={4} className={textareaClass} placeholder="Gửi báo cáo tháng này cho Ban giám đốc..." {...register('note')} />
       </label>
       <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-        <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-100" onClick={onClose}>Hủy</button>
-        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">
+        <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Hủy</button>
+        <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">
           <Send size={18} aria-hidden="true" />
           Chia sẻ
         </button>
@@ -175,14 +175,14 @@ function ReportFilterModal({ modal, report, selectedRow, filters, options, onApp
   const body = modal === 'filter' ? renderFilter() : modal === 'detail' ? renderDetail() : modal === 'export' ? renderExport() : renderShare()
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6">
       <div className="max-h-[92vh] w-full max-w-5xl overflow-hidden rounded-xl border border-gray-300 bg-white shadow-2xl">
         <div className="flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <div>
-            <h2 className="text-lg font-black text-slate-950">{titleMap[modal]}</h2>
+            <h2 className="text-lg font-black text-ink-900">{titleMap[modal]}</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">Phân tích nhanh, lọc sâu và xuất dữ liệu phục vụ điều hành.</p>
           </div>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-slate-50" aria-label="Đóng modal" onClick={onClose}>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-brand-50" aria-label="Đóng modal" onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>

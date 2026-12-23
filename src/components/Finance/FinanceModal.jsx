@@ -23,22 +23,22 @@ function FinanceModal({ modal, tuition, paymentMethods, collectors, onClose, onS
 
   if (!isOpen) return null
 
-  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
-  const textareaClass = 'mt-2 min-h-24 w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100'
+  const inputClass = 'mt-2 h-11 w-full rounded-xl border border-gray-300 bg-white px-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
+  const textareaClass = 'mt-2 min-h-24 w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-sm font-bold text-slate-700 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/45'
   const labelClass = 'text-sm font-black text-slate-700'
   const required = (message) => ({ required: message })
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6 backdrop-blur-[1px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 py-6">
       <div className="max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-xl border border-gray-300 bg-white shadow-2xl">
         <div className="flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <div>
-            <h2 className="text-lg font-black text-slate-950">Thu học phí</h2>
+            <h2 className="text-lg font-black text-ink-900">Thu học phí</h2>
             <p className="mt-1 text-sm font-medium text-slate-500">
               {tuition ? `${tuition.studentName} - còn lại ${formatCurrency(tuition.remaining)}` : 'Chọn khoản học phí để thu tiền.'}
             </p>
           </div>
-          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-slate-50" onClick={onClose}>
+          <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 bg-white text-slate-600 shadow-sm hover:bg-brand-50" onClick={onClose}>
             <X size={18} aria-hidden="true" />
           </button>
         </div>
@@ -93,8 +93,8 @@ function FinanceModal({ modal, tuition, paymentMethods, collectors, onClose, onS
 
           <label className="block">
             <span className={labelClass}>Minh chứng chuyển khoản</span>
-            <div className="mt-2 flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-blue-200 bg-white px-3 py-3 text-sm font-bold text-slate-600">
-              <Upload size={18} className="text-blue-600" aria-hidden="true" />
+            <div className="mt-2 flex min-h-12 items-center gap-3 rounded-xl border border-dashed border-brand-200 bg-white px-3 py-3 text-sm font-bold text-slate-600">
+              <Upload size={18} className="text-brand-700" aria-hidden="true" />
               <input type="file" className="w-full text-sm" accept="image/*,.pdf" {...register('proof')} />
             </div>
           </label>
@@ -109,8 +109,8 @@ function FinanceModal({ modal, tuition, paymentMethods, collectors, onClose, onS
           </div>
 
           <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
-            <button type="button" className="h-11 rounded-xl border border-gray-300 bg-white px-4 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-100" onClick={onClose}>Hủy</button>
-            <button type="submit" className="h-11 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">Ghi nhận thu tiền</button>
+            <button type="button" className="h-11 rounded-xl border border-brand-200 bg-brand-50 px-4 text-sm font-bold text-brand-700 shadow-sm hover:bg-brand-100" onClick={onClose}>Hủy</button>
+            <button type="submit" className="h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-ink-900 hover:bg-brand-600">Ghi nhận thu tiền</button>
           </div>
         </form>
       </div>
