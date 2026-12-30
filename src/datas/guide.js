@@ -25,6 +25,17 @@ export const guideSections = [
     ],
   },
   {
+    id: 'bao-cao-cuoi-ca',
+    title: 'Báo cáo cuối ca',
+    path: '/shift-reports',
+    description: 'Xem báo cáo nhân viên đã gửi trong các chi nhánh bạn được phép truy cập.',
+    steps: [
+      'Chọn khoảng ngày, chi nhánh hoặc tìm theo tên hay mã nhân viên. Mặc định hiển thị 7 ngày gần nhất.',
+      'Chọn một dòng để xem chi tiết. Dấu “—” ở mục KPI nghĩa là nhân viên chưa nhập chỉ số đó.',
+      'Nhấn Escape hoặc chọn “Đóng” để quay lại danh sách.',
+    ],
+  },
+  {
     id: 'hoc-vien',
     title: 'Học viên',
     path: '/students',

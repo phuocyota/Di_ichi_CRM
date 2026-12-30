@@ -19,6 +19,7 @@ const ReportPage = lazy(() => import('../pages/Reports/ReportPage.jsx'))
 const RoomsPage = lazy(() => import('../pages/Rooms/RoomsPage.jsx'))
 const SchedulePage = lazy(() => import('../pages/Schedule/SchedulePage.jsx'))
 const WorkSchedulePage = lazy(() => import('../pages/WorkSchedule/WorkSchedulePage.jsx'))
+const ShiftReportsPage = lazy(() => import('../pages/ShiftReports/ShiftReportsPage.jsx'))
 const StaffPage = lazy(() => import('../pages/Staff/StaffPage.jsx'))
 const StudentPage = lazy(() => import('../pages/Students/StudentPage.jsx'))
 const SystemSettingsPage = lazy(() => import('../pages/SystemSettings/SystemSettingsPage.jsx'))
@@ -56,6 +57,7 @@ function AppRouter() {
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/work-schedule" element={<WorkSchedulePage />} />
+              <Route path="/shift-reports" element={<ShiftReportsPage />} />
               <Route path="/students" element={<StudentPage />} />
               <Route path="/parents" element={<ParentPage />} />
               <Route path="/classes" element={<Navigate to="/courses" replace />} />

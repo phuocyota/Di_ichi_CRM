@@ -74,11 +74,11 @@ export async function getStudentProfile(studentId, params = {}) {
 
 // Used by tables that currently filter and paginate locally. Keep the server's
 // metadata so the default first page cannot be mistaken for the complete list.
-export async function listAllResource(resource) {
+export async function listAllResource(resource, signal) {
   const items = []
   const seen = new Set()
   for (let page = 1; ; page += 1) {
-    const response = await apiClient.get(`/${resource}`, { params: { page, size: 100 }, preserveResponse: true })
+    const response = await apiClient.get(`/${resource}`, { params: { page, size: 100 }, preserveResponse: true, signal })
     const result = response?.success === true ? response.data : response
     if (!Array.isArray(result?.data) || !Number.isInteger(result.total) || result.total < 0) {
       throw new Error('Danh sách trả về không đúng định dạng')
